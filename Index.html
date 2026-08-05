@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAES 2027 · Psicología PUCV</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F7FC;--bg2:#FFFFFF;--bg3:#EEF2FB;--bg4:#E4EAF5;
+  --bd:#D9DFEE;--bd2:#C2CADE;
+  --tx:#0F1729;--tx2:#3A4560;--tx3:#6B7690;
+  --m1:#FF5C8A;--m1l:rgba(255,92,138,.12);--m1b:rgba(255,92,138,.06);
+  --m2:#8B5CF6;--m2l:rgba(139,92,246,.12);--m2b:rgba(139,92,246,.06);
+  --cl:#06B6D4;--cll:rgba(6,182,212,.12);--clb:rgba(6,182,212,.06);
+  --hi:#F59E0B;--hil:rgba(245,158,11,.12);--hib:rgba(245,158,11,.06);
+  --ci:#10B981;--cil:rgba(16,185,129,.12);--cib:rgba(16,185,129,.06);
+  --ing:#EF4444;--ingl:rgba(239,68,68,.12);--ingb:rgba(239,68,68,.06);
+  --psi:#4338CA;--psil:rgba(67,56,202,.12);--psib:rgba(67,56,202,.06);
+}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'Outfit',sans-serif;line-height:1.5}
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:0}
+
+#top{flex-shrink:0;height:56px;background:rgba(9,11,22,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);padding:0 20px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10}
+.top-brand{display:flex;align-items:center;gap:14px}
+.top-logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--cl),var(--psi));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace;box-shadow:0 0 20px rgba(67,56,202,.4)}
+.top-title{font-size:17px;font-weight:800;letter-spacing:-.5px;color:#fff}
+.top-title em{font-style:normal;background:linear-gradient(90deg,var(--cl),var(--m2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.top-right{display:flex;align-items:center;gap:10px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:4px 11px;border-radius:20px;border:1px solid}
+.badge-psi{background:rgba(67,56,202,.18);border-color:rgba(99,102,241,.5);color:#A5B4FC}
+.badge-year{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.5);color:#C4B5FD}
+
+#layout{display:flex;flex:1;overflow:hidden;position:relative;z-index:1}
+#sb{width:214px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--bd);overflow-y:auto;padding:12px 8px}
+.sb-sec{font-size:9px;font-weight:700;letter-spacing:2.5px;color:var(--tx3);padding:14px 10px 5px;font-family:'JetBrains Mono',monospace}
+.sbb{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:8px;cursor:pointer;border:1px solid transparent;background:none;text-align:left;width:100%;transition:all .18s;position:relative;margin-bottom:1px}
+.sbb::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0 2px 2px 0;background:currentColor;opacity:0;transition:opacity .18s}
+.sbb:hover{background:var(--bg3)}
+.sbb.active{background:var(--bg4);border-color:var(--bd2)}
+.sbb.active::before{opacity:1}
+.sbi{font-size:13px;width:22px;text-align:center;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-weight:700}
+.sbl{font-size:12px;font-weight:600;color:var(--tx2);flex:1}
+.sbb.active .sbl,.sbb:hover .sbl{color:var(--tx)}
+.sb-w{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:var(--tx3)}
+.sbb.active .sb-w{color:currentColor}
+
+#content{flex:1;overflow-y:auto;padding:24px 24px 60px}
+#content::-webkit-scrollbar{width:4px}
+#content::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:4px}
+#sb::-webkit-scrollbar{width:3px}
+#sb::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+.tp{display:none;animation:fadeUp .3s cubic-bezier(.4,0,.2,1)}
+.tp.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.hero{border-radius:20px;border:1px solid var(--bd);padding:28px;margin-bottom:24px;position:relative;overflow:hidden;background:var(--bg2)}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none;opacity:.08}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:3px;color:var(--tx3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';width:20px;height:1px;background:var(--tx3)}
+.hero-h{font-size:30px;font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:10px}
+.hero-sub{font-size:13px;color:var(--tx2);line-height:1.7;max-width:600px}
+
+.sh{display:flex;align-items:center;gap:12px;margin:24px 0 14px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.sh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}
+.sh-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1.5px;padding:3px 10px;border-radius:20px;white-space:nowrap;border:1px solid;text-transform:uppercase}
+
+.pruebas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px}
+.pcard{border-radius:16px;padding:20px;border:1px solid var(--bd);background:var(--bg2);cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.pcard:hover{transform:translateY(-3px);border-color:var(--bd2)}
+.pcard-accent{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,currentColor,transparent)}
+.pcard-corner{position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid}
+.pcard-label{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:2px;color:var(--tx3);margin-bottom:6px}
+.pcard-name{font-size:18px;font-weight:800;margin-bottom:4px}
+.pcard-type{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:14px;font-family:'JetBrains Mono',monospace}
+.pcard-stats{display:flex;gap:16px}
+.psv{font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1}
+.psl{font-size:8px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:2px}
+
+.priority-table{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.priority-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:16px;padding:13px 18px;border-bottom:1px solid var(--bd);transition:background .15s}
+.priority-row:last-child{border-bottom:none}
+.priority-row:hover{background:var(--bg3)}
+.pr-rank{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;width:34px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid}
+.pr-badge{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:20px;border:1px solid;white-space:nowrap}
+
+.eje-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.eje{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:16px;border-left:3px solid;transition:background .18s}
+.eje:hover{background:var(--bg3)}
+.eje-icon{font-size:20px;margin-bottom:8px}
+.eje-title{font-size:13px;font-weight:700;margin-bottom:2px}
+.eje-topics{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.eje-topic{font-size:11px;color:var(--tx2);padding:5px 10px;background:var(--bg3);border-radius:6px;display:flex;align-items:center;gap:7px;line-height:1.4}
+.eje-topic::before{content:'▸';color:var(--tx3);font-size:9px;flex-shrink:0}
+
+.hab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.hab{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:14px;position:relative;overflow:hidden;transition:background .18s}
+.hab:hover{background:var(--bg3)}
+.hab-num{position:absolute;top:12px;right:14px;font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:900;color:var(--bd2);line-height:1}
+.hab-icon{font-size:20px;margin-bottom:8px}
+.hab-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.hab-desc{font-size:11px;color:var(--tx2);line-height:1.6}
+
+.ibox{border-radius:12px;padding:14px 16px;margin:10px 0;display:flex;gap:12px;align-items:flex-start;border:1px solid}
+.ibox-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.ibox-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.ibox-text{font-size:12px;color:var(--tx2);line-height:1.7}
+.ibox-text a{color:var(--psi);font-weight:600}
+
+.tbl-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin:10px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{background:var(--bg3);padding:10px 16px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-align:left;color:var(--tx3);font-family:'JetBrains Mono',monospace}
+.tbl td{padding:11px 16px;border-bottom:1px solid var(--bd);color:var(--tx2);line-height:1.5;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr{transition:background .15s}
+.tbl tbody tr:hover td{background:var(--bg3)}
+
+.steps{display:flex;flex-direction:column;margin-bottom:16px}
+.step{display:flex;gap:16px;padding:16px;border:1px solid var(--bd);background:var(--bg2);margin-bottom:-1px;transition:background .18s}
+.step:first-child{border-radius:16px 16px 0 0}
+.step:last-child{border-radius:0 0 16px 16px;margin-bottom:0}
+.step:hover{background:var(--bg3)}
+.step-num{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;font-family:'JetBrains Mono',monospace;flex-shrink:0}
+.step-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.step-desc{font-size:12px;color:var(--tx2);line-height:1.6}
+
+/* SIMULADOR */
+.sim{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:24px;margin-bottom:16px}
+.sim-title{font-size:14px;font-weight:700;margin-bottom:6px}
+.sim-note{font-size:11px;color:var(--tx3);margin-bottom:18px;line-height:1.6}
+.sim-inputs{display:flex;flex-direction:column;gap:12px}
+.sim-row{display:flex;align-items:center;gap:12px}
+.sim-label{font-size:12px;font-weight:600;width:170px;flex-shrink:0;color:var(--tx2)}
+.sim-bw{flex:1;display:flex;align-items:center;gap:10px}
+.sim-input{width:90px;padding:8px 12px;background:var(--bg3);border:1px solid var(--bd2);border-radius:8px;color:var(--tx);font-size:14px;font-family:'JetBrains Mono',monospace;outline:none;transition:border-color .15s;text-align:center;flex-shrink:0}
+.sim-input:focus{border-color:var(--psi)}
+.sim-minibar{flex:1;height:4px;background:var(--bd);border-radius:4px;overflow:hidden}
+.sim-minifill{height:100%;border-radius:4px;transition:width .4s}
+.sim-pct{font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;width:44px;text-align:right;flex-shrink:0}
+.sim-result{margin-top:20px;border-radius:12px;padding:24px;text-align:center;background:var(--bg3);border:1px solid var(--bd2);position:relative;overflow:hidden}
+.sim-orb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;filter:blur(60px);opacity:.12;pointer-events:none;transition:background .4s}
+.sim-score{font-size:52px;font-weight:900;font-family:'JetBrains Mono',monospace;letter-spacing:-2px;transition:color .4s;position:relative}
+.sim-score-label{font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:2px;margin-bottom:8px}
+.sim-msg{font-size:12px;color:var(--tx2);margin-top:8px;position:relative}
+.sim-bdown{display:flex;gap:12px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+.sim-bk{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;text-align:center}
+.sim-bkv{font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.sim-bkl{font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.gap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.gapc{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:16px;text-align:center}
+.gapv{font-size:24px;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1}
+.gapl{font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:6px}
+.gaph{font-size:11px;color:var(--tx2);margin-top:6px;line-height:1.5}
+
+/* SUBTABS */
+.stabs{display:flex;gap:4px;margin-bottom:20px;background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:4px;flex-wrap:wrap}
+.stab{flex:1;min-width:110px;padding:9px 8px;border-radius:9px;cursor:pointer;font-size:11px;font-weight:700;text-align:center;border:none;background:none;color:var(--tx3);transition:all .18s;font-family:'Outfit',sans-serif}
+.stab:hover{color:var(--tx2)}
+.stab.active{background:var(--bg4);color:var(--tx);border:1px solid var(--bd2)}
+.subtab{display:none}
+.subtab.active{display:block;animation:fadeUp .25s cubic-bezier(.4,0,.2,1)}
+
+/* QUIZ */
+.quiz-shell{background:var(--bg2);border:1px solid var(--bd);border-radius:20px;overflow:hidden}
+.q-entry{padding:32px;text-align:center}
+.q-entry-title{font-size:22px;font-weight:800;margin-bottom:8px}
+.q-entry-sub{font-size:13px;color:var(--tx2);margin-bottom:24px;line-height:1.6}
+.q-entry-modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:24px}
+.q-mode-card{background:var(--bg3);border:2px solid var(--bd);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;text-align:left}
+.q-mode-card:hover{border-color:var(--bd2);background:var(--bg4)}
+.q-mode-card.selected{border-color:var(--psi);background:var(--psib)}
+.q-mode-icon{font-size:28px;margin-bottom:10px}
+.q-mode-name{font-size:14px;font-weight:800;margin-bottom:4px}
+.q-mode-desc{font-size:11px;color:var(--tx2);line-height:1.5}
+.q-entry-meta{display:flex;justify-content:center;gap:24px;margin-bottom:24px}
+.qem{text-align:center}
+.qem-val{font-size:24px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.qem-lbl{font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:2px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:700;font-family:'Outfit',sans-serif;transition:all .18s}
+.btn-primary{background:linear-gradient(135deg,var(--psi),var(--m2));color:#fff;box-shadow:0 4px 20px rgba(67,56,202,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(67,56,202,.4)}
+.btn-ghost{background:var(--bg3);color:var(--tx2);border:1px solid var(--bd2)}
+.btn-ghost:hover{background:var(--bg4);color:var(--tx)}
+.btn-sm{padding:8px 18px;font-size:12px}
+
+.q-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--bd);background:var(--bg3);gap:12px}
+.q-header-left{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.q-mode-badge{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:20px;border:1px solid}
+.q-track{flex:1;height:4px;background:var(--bd);border-radius:4px;overflow:hidden}
+.q-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--psi),var(--cl));transition:width .4s cubic-bezier(.4,0,.2,1)}
+.q-score-live{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;flex-shrink:0}
+.q-header-info{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2)}
+.q-progress-bar-wrap{padding:10px 20px 0;background:var(--bg3)}
+.q-dots{display:flex;gap:4px;flex-wrap:wrap}
+.q-dot{width:10px;height:10px;border-radius:50%;background:var(--bd2);transition:background .3s;flex-shrink:0}
+.q-dot.correct{background:var(--ci)}
+.q-dot.wrong{background:var(--ing)}
+.q-dot.answered{background:var(--m2)}
+.q-dot.current{background:var(--psi);box-shadow:0 0 6px rgba(67,56,202,.6)}
+.q-body{padding:24px}
+.q-card-num{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:var(--tx3);letter-spacing:2px;margin-bottom:12px}
+.q-card-q{font-size:15px;font-weight:700;line-height:1.65;margin-bottom:20px;white-space:pre-line}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:var(--bg3);border:1px solid var(--bd);border-radius:10px;cursor:pointer;transition:all .18s;text-align:left;width:100%;font-family:'Outfit',sans-serif}
+.q-opt:hover:not(:disabled){background:var(--bg4);border-color:var(--bd2);transform:translateX(3px)}
+.q-opt:disabled{cursor:default}
+.q-opt-letter{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;width:24px;height:24px;border-radius:6px;background:var(--bd2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.q-opt-text{font-size:13px;color:var(--tx2);line-height:1.5;flex:1;margin-top:2px}
+.q-opt.correct{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4)}
+.q-opt.correct .q-opt-letter{background:var(--ci);color:#000}
+.q-opt.correct .q-opt-text{color:var(--tx)}
+.q-opt.wrong{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4)}
+.q-opt.wrong .q-opt-letter{background:var(--ing);color:#fff}
+.q-opt.wrong .q-opt-text{color:var(--tx)}
+.q-opt.reveal{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.2)}
+.q-opt.reveal .q-opt-letter{background:rgba(16,185,129,.3);color:var(--ci)}
+.q-opt.reveal .q-opt-text{color:var(--ci)}
+.q-opt.marked{background:var(--m2b);border-color:rgba(139,92,246,.45)}
+.q-opt.marked .q-opt-letter{background:var(--m2);color:#fff}
+.q-feedback{margin-top:14px;border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;display:none;border:1px solid}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--tx2)}
+.q-feedback.err{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:var(--tx2)}
+.q-feedback strong{color:var(--tx)}
+.q-next{margin-top:16px;display:none;justify-content:space-between;align-items:center;gap:8px}
+.q-next.show{display:flex}
+.q-next-hint{font-size:11px;color:var(--tx3)}
+
+.flashcard-wrap{cursor:pointer;user-select:none}
+.flashcard{width:100%;border-radius:16px;position:relative}
+.fc-static{min-height:220px;display:flex;flex-direction:column;justify-content:center;background:var(--bg3);border:1px solid var(--bd);border-radius:16px}
+.fc-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--tx3);margin-bottom:14px}
+.fc-q{font-size:16px;font-weight:700;line-height:1.6;white-space:pre-line}
+.fc-hint{font-size:11px;color:var(--tx3);margin-top:16px}
+.fc-answer{font-size:15px;font-weight:700;line-height:1.6;margin-bottom:10px}
+.fc-exp{font-size:12px;color:var(--tx2);line-height:1.6}
+.fc-actions{display:flex;gap:10px;margin-top:18px;width:100%;justify-content:center}
+.fc-btn{flex:1;max-width:160px;padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:700;font-family:'Outfit',sans-serif;transition:all .18s}
+.fc-btn-ok{background:rgba(16,185,129,.15);color:var(--ci);border:1px solid rgba(16,185,129,.3)}
+.fc-btn-ok:hover{background:rgba(16,185,129,.25)}
+.fc-btn-err{background:rgba(239,68,68,.12);color:var(--ing);border:1px solid rgba(239,68,68,.25)}
+.fc-btn-err:hover{background:rgba(239,68,68,.22)}
+
+.q-results{padding:28px}
+.result-hero{background:var(--bg3);border:1px solid var(--bd);border-radius:16px;padding:28px;text-align:center;position:relative;overflow:hidden;margin-bottom:20px}
+.result-orb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:280px;height:280px;border-radius:50%;filter:blur(80px);opacity:.08;pointer-events:none}
+.result-score{font-size:60px;font-weight:900;font-family:'JetBrains Mono',monospace;letter-spacing:-3px;position:relative;line-height:1}
+.result-label{font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:2px;margin-bottom:8px}
+.result-msg{font-size:14px;color:var(--tx2);margin-top:12px;position:relative}
+.result-stats{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap;position:relative}
+.rst{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px 18px;text-align:center}
+.rst-val{font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.rst-lbl{font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:3px}
+.result-actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.review-item{border-radius:14px;padding:18px;margin-bottom:10px;border:1px solid var(--bd);background:var(--bg2)}
+.review-item.ok-item{border-left:3px solid var(--ci)}
+.review-item.err-item{border-left:3px solid var(--ing)}
+.ri-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ri-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.ri-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-left:auto}
+.ri-q{font-size:13px;font-weight:600;margin-bottom:10px;line-height:1.5;white-space:pre-line}
+.ri-opts{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.ri-opt{font-size:11px;padding:6px 10px;border-radius:6px;display:flex;align-items:center;gap:8px;color:var(--tx3);background:var(--bg3)}
+.ri-opt.ok{background:rgba(16,185,129,.15);color:var(--ci)}
+.ri-opt.err{background:rgba(239,68,68,.15);color:var(--ing)}
+.ri-opt.ans{background:rgba(16,185,129,.08);color:var(--ci)}
+.ri-opt-l{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10px;width:18px;flex-shrink:0}
+.ri-exp{font-size:11px;color:var(--tx2);line-height:1.7;padding:10px 12px;background:var(--bg3);border-radius:8px;border:1px solid var(--bd)}
+.ri-exp strong{color:var(--tx)}
+
+#bnav{display:none;background:rgba(9,11,22,.96);backdrop-filter:blur(20px);border-top:1px solid var(--bd);flex-shrink:0}
+.bni{display:flex}
+.bn{flex:1;padding:10px 4px 14px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:none;position:relative}
+.bn::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:2px;border-radius:2px;background:currentColor;opacity:0;transition:opacity .2s}
+.bn.active::after{opacity:1}
+.bnico{font-size:15px;font-family:'JetBrains Mono',monospace;font-weight:700}
+.bnlbl{font-size:8px;font-weight:700;letter-spacing:1px;color:var(--tx3);font-family:'JetBrains Mono',monospace}
+.bn.active .bnlbl{color:#fff}
+
+@media(max-width:768px){
+  #sb{display:none}#bnav{display:block}
+  #content{padding:14px 14px 30px}
+  .pruebas-grid,.eje-grid,.hab-grid,.gap-grid,.q-entry-modes{grid-template-columns:1fr}
+  .hero-h{font-size:24px}
+  .priority-row{grid-template-columns:auto 1fr auto;gap:10px}
+  .pr-badge{display:none}
+  .sim-row{flex-wrap:wrap}
+  .sim-label{width:100%}
+  .fc-actions{flex-direction:column;align-items:center}
+}
+@media(min-width:769px) and (max-width:1024px){
+  #sb{width:184px}
+  .gap-grid{grid-template-columns:1fr}
+}
+
+/* Bloques de contenido detallado */
+.det{--c1:#E85A20;--c2:#B98600;--c3:#00A876;--c4:#0E6A94;--c5:#D63A61}
+.det .topic-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:12px}
+.det .topic-title{font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+.det .topic-sub{font-size:13px;color:var(--tx2);margin-top:4px;font-weight:400}
+.det .topic-badge{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap;flex-shrink:0}
+.det .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.det .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.det .card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.det .card-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.det .card-label{font-size:9px;font-weight:700;letter-spacing:3px;color:#5B6785;margin-bottom:10px;font-family:'JetBrains Mono',monospace}
+.det .card-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.det .card-body{font-size:13px;color:var(--tx2);line-height:1.7}
+.det .kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:14px;text-align:center}
+.det .kpi-val{font-size:26px;font-weight:900;line-height:1}
+.det .kpi-label{font-size:10px;color:#5B6785;margin-top:4px;font-family:'JetBrains Mono',monospace;letter-spacing:1px}
+.det .formula{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:14px 18px;margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:14px;color:#8A6400;border-left:4px solid var(--c2);white-space:pre-line}
+.det .formula-title{font-size:9px;letter-spacing:2px;color:#5B6785;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.det .example{background:rgba(0,168,118,.07);border:1px solid rgba(0,168,118,.2);border-radius:10px;padding:14px 18px;margin:10px 0}
+.det .example-label{font-size:9px;font-weight:700;letter-spacing:2px;color:#00875E;margin-bottom:8px;font-family:'JetBrains Mono',monospace}
+.det .example-step{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px;font-size:13px}
+.det .step-num{background:var(--c3);color:#fff;font-size:10px;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.det .step-text{color:var(--tx2);line-height:1.5}
+.det .step-math{font-family:'JetBrains Mono',monospace;color:var(--tx);font-size:13px}
+.det .tip{background:rgba(232,90,32,.07);border:1px solid rgba(232,90,32,.22);border-radius:10px;padding:12px 16px;margin:10px 0;display:flex;gap:10px;align-items:flex-start}
+.det .tip-icon{font-size:18px;flex-shrink:0}
+.det .tip-text{font-size:12px;color:#1F2A44;line-height:1.6}
+.det .tip-text strong{color:var(--c1)}
+.det .prop-table{width:100%;border-collapse:collapse;margin:10px 0}
+.det .prop-table th{background:var(--bg3);padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:1px;text-align:left;color:#5B6785;font-family:'JetBrains Mono',monospace}
+.det .prop-table td{padding:10px 14px;font-size:13px;border-bottom:1px solid var(--bd);color:#1F2A44}
+.det .prop-table td:first-child{font-family:'JetBrains Mono',monospace;color:#8A6400;font-weight:600}
+.det .prop-table tr:last-child td{border-bottom:none}
+.det .prop-table tr:hover td{background:var(--bg3)}
+.det .recta{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:20px;margin:10px 0;text-align:center;overflow-x:auto}
+.det .sec-h{font-size:18px;font-weight:800;margin:24px 0 12px;display:flex;align-items:center;gap:10px}
+.det .sec-h::after{content:'';flex:1;height:1px;background:var(--bd)}
+.det .sec-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+@media(max-width:768px){
+  .det .grid-2,.det .grid-4{grid-template-columns:1fr}
+  .det .topic-hdr{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div id="top">
+  <div class="top-brand">
+    <div class="top-logo">Ψ</div>
+    <div class="top-title" style="font-size:14px;line-height:1.1"><span style="font-weight:800;letter-spacing:.5px">PAES <em>2027</em></span><br><span style="font-size:11px;font-weight:600;letter-spacing:1.5px;opacity:.85;color:#C7D0E8">PSICOLOGÍA · PUCV</span></div>
+  </div>
+  <div class="top-right">
+    <span class="badge badge-psi">Ψ CL + M1</span>
+    <span class="badge badge-year">DEMRE</span>
+  </div>
+</div>
+
+<div id="layout">
+<div id="sb">
+  <div class="sb-sec">INICIO</div>
+  <button class="sbb active" id="sb-inicio" style="color:var(--psi)" onclick="go('inicio',this)">
+    <span class="sbi">⌂</span><span class="sbl">Resumen</span>
+  </button>
+  <div class="sb-sec">PONDERAN 25%</div>
+  <button class="sbb" id="sb-cl" style="color:var(--cl)" onclick="go('cl',this)">
+    <span class="sbi">CL</span><span class="sbl">Comp. Lectora</span><span class="sb-w">25%</span>
+  </button>
+  <button class="sbb" id="sb-m1" style="color:var(--m1)" onclick="go('m1',this)">
+    <span class="sbi">M1</span><span class="sbl">Matemática 1</span><span class="sb-w">25%</span>
+  </button>
+  <div class="sb-sec">ELECTIVA 10%</div>
+  <button class="sbb" id="sb-historia" style="color:var(--hi)" onclick="go('historia',this)">
+    <span class="sbi">Hi</span><span class="sbl">Historia</span><span class="sb-w">10%</span>
+  </button>
+  <button class="sbb" id="sb-ciencias" style="color:var(--ci)" onclick="go('ciencias',this)">
+    <span class="sbi">Ci</span><span class="sbl">Ciencias</span><span class="sb-w">alt.</span>
+  </button>
+  <div class="sb-sec">ESTRATEGIA</div>
+  <button class="sbb" id="sb-simulador" style="color:var(--psi)" onclick="go('simulador',this)">
+    <span class="sbi">⊙</span><span class="sbl">Simulador PUCV</span>
+  </button>
+  <button class="sbb" id="sb-pucv" style="color:var(--m2)" onclick="go('pucv',this)">
+    <span class="sbi">🏛</span><span class="sbl">Requisitos PUCV</span>
+  </button>
+</div>
+
+<div id="content">
+
+<!-- ═══ INICIO ═══ -->
+<div class="tp active" id="tab-inicio">
+  <div class="hero">
+    <div class="hero-orb" style="background:var(--psi);width:220px;height:220px;top:-60px;right:-60px"></div>
+    <div class="hero-orb" style="background:var(--cl);width:150px;height:150px;bottom:-40px;left:30%"></div>
+    <div class="hero-eyebrow">PROCESO DE ADMISIÓN 2027 · DEMRE</div>
+    <div class="hero-h">Tu ruta hacia<br><span style="background:linear-gradient(90deg,var(--cl),var(--psi));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Psicología PUCV</span></div>
+    <div class="hero-sub">Media carrera se juega en dos pruebas: Competencia Lectora y Matemática 1 ponderan 25% cada una. La electiva (Historia o Ciencias) pondera 10% y se cuenta la mejor de las dos. M2 no se exige en esta carrera.</div>
+  </div>
+
+  <div class="ibox" style="background:var(--psib);border-color:rgba(67,56,202,.25)">
+    <span class="ibox-icon">Ψ</span>
+    <div><div class="ibox-title" style="color:var(--psi)">Ponderación de referencia — Psicología PUCV</div>
+    <div class="ibox-text"><strong>NEM 20% · Ranking 20% · Comp. Lectora 25% · Matemática 1 25% · Historia o Ciencias 10%.</strong><br>Corresponde a la hoja de ponderaciones de la carrera. La PUCV publica el archivo oficial en su sitio y la nómina definitiva 2027 se conoce en septiembre de 2026: confirma antes de postular.</div></div>
+  </div>
+
+  <div class="sh">Las cuatro pruebas <span class="sh-tag" style="background:var(--psil);border-color:rgba(67,56,202,.25);color:var(--psi)">ADM. 2027</span></div>
+  <div class="pruebas-grid">
+    <div class="pcard" style="color:var(--cl)" onclick="go('cl',document.getElementById('sb-cl'))">
+      <div class="pcard-accent"></div>
+      <div class="pcard-corner" style="background:var(--psib);border-color:rgba(67,56,202,.25);color:var(--psi)">25%</div>
+      <div class="pcard-label">OBLIGATORIA</div>
+      <div class="pcard-name" style="color:var(--cl)">Competencia Lectora</div>
+      <div class="pcard-type" style="background:var(--cll);border:1px solid rgba(6,182,212,.25);color:var(--cl)">PESO MÁXIMO · JUNTO A M1</div>
+      <div class="pcard-stats">
+        <div><div class="psv" style="color:var(--cl)">65</div><div class="psl">PREG.</div></div>
+        <div><div class="psv" style="color:var(--cl)">2h30</div><div class="psl">DURAC.</div></div>
+        <div><div class="psv" style="color:var(--ci)">20✏</div><div class="psl">BANCO</div></div>
+      </div>
+    </div>
+    <div class="pcard" style="color:var(--m1)" onclick="go('m1',document.getElementById('sb-m1'))">
+      <div class="pcard-accent"></div>
+      <div class="pcard-corner" style="background:var(--psib);border-color:rgba(67,56,202,.25);color:var(--psi)">25%</div>
+      <div class="pcard-label">OBLIGATORIA</div>
+      <div class="pcard-name" style="color:var(--m1)">Matemática 1</div>
+      <div class="pcard-type" style="background:var(--m1l);border:1px solid rgba(255,92,138,.25);color:var(--m1)">MAYOR MARGEN DE MEJORA</div>
+      <div class="pcard-stats">
+        <div><div class="psv" style="color:var(--m1)">65</div><div class="psl">PREG.</div></div>
+        <div><div class="psv" style="color:var(--m1)">2h20</div><div class="psl">DURAC.</div></div>
+        <div><div class="psv" style="color:var(--ci)">20✏</div><div class="psl">BANCO</div></div>
+      </div>
+    </div>
+    <div class="pcard" style="color:var(--hi)" onclick="go('historia',document.getElementById('sb-historia'))">
+      <div class="pcard-accent"></div>
+      <div class="pcard-corner" style="background:var(--hil);border-color:rgba(245,158,11,.3);color:var(--hi)">10%</div>
+      <div class="pcard-label">ELECTIVA</div>
+      <div class="pcard-name" style="color:var(--hi)">Historia y Cs. Sociales</div>
+      <div class="pcard-type" style="background:var(--hil);border:1px solid rgba(245,158,11,.25);color:var(--hi)">ELECTIVA PRINCIPAL</div>
+      <div class="pcard-stats">
+        <div><div class="psv" style="color:var(--hi)">65</div><div class="psl">PREG.</div></div>
+        <div><div class="psv" style="color:var(--hi)">2h</div><div class="psl">DURAC.</div></div>
+        <div><div class="psv" style="color:var(--ci)">20✏</div><div class="psl">BANCO</div></div>
+      </div>
+    </div>
+    <div class="pcard" style="color:var(--ci)" onclick="go('ciencias',document.getElementById('sb-ciencias'))">
+      <div class="pcard-accent"></div>
+      <div class="pcard-corner" style="background:var(--cil);border-color:rgba(16,185,129,.3);color:var(--ci)">ALT.</div>
+      <div class="pcard-label">ELECTIVA ALTERNATIVA</div>
+      <div class="pcard-name" style="color:var(--ci)">Ciencias</div>
+      <div class="pcard-type" style="background:var(--cil);border:1px solid rgba(16,185,129,.25);color:var(--ci)">SEGUNDA BALA · OPCIONAL</div>
+      <div class="pcard-stats">
+        <div><div class="psv" style="color:var(--ci)">80</div><div class="psl">PREG.</div></div>
+        <div><div class="psv" style="color:var(--ci)">2h40</div><div class="psl">DURAC.</div></div>
+        <div><div class="psv" style="color:var(--ci)">20✏</div><div class="psl">BANCO</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">Dónde rinde cada punto de estudio <span class="sh-tag" style="background:var(--m1l);border-color:rgba(255,92,138,.25);color:var(--m1)">PRIORIDAD</span></div>
+  <div class="priority-table">
+    <div class="priority-row">
+      <div class="pr-rank" style="background:var(--m1l);border-color:rgba(255,92,138,.25);color:var(--m1)">#1</div>
+      <div><div style="font-size:13px;font-weight:700;color:var(--m1)">Matemática 1 · 25%</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">Mismo peso que Lectora, pero es donde suele quedar más puntaje sobre la mesa. Cada 100 pts de M1 = 25 pts ponderados.</div></div>
+      <div style="font-size:12px;letter-spacing:-2px">⭐⭐⭐⭐⭐</div>
+      <div class="pr-badge" style="background:var(--ingb);border-color:rgba(239,68,68,.3);color:var(--ing)">PALANCA</div>
+    </div>
+    <div class="priority-row">
+      <div class="pr-rank" style="background:var(--cll);border-color:rgba(6,182,212,.25);color:var(--cl)">#2</div>
+      <div><div style="font-size:13px;font-weight:700;color:var(--cl)">Competencia Lectora · 25%</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">Peso idéntico. Si ya vas bien, sostener el nivel vale tanto como subir. Practica bajo tiempo, no solo contenidos.</div></div>
+      <div style="font-size:12px;letter-spacing:-2px">⭐⭐⭐⭐⭐</div>
+      <div class="pr-badge" style="background:var(--cll);border-color:rgba(6,182,212,.25);color:var(--cl)">SOSTENER</div>
+    </div>
+    <div class="priority-row">
+      <div class="pr-rank" style="background:var(--bg4);border-color:var(--bd2);color:var(--tx2)">#3</div>
+      <div><div style="font-size:13px;font-weight:700;color:var(--tx2)">NEM + Ranking · 40%</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">El factor más grande del cálculo y se juega en las notas de IV° Medio, no en el ensayo. Subir el promedio de este año mueve ambos.</div></div>
+      <div style="font-size:12px;letter-spacing:-2px">⭐⭐⭐⭐⭐</div>
+      <div class="pr-badge" style="background:var(--bg4);border-color:var(--bd2);color:var(--tx2)">COLEGIO</div>
+    </div>
+    <div class="priority-row">
+      <div class="pr-rank" style="background:var(--hil);border-color:rgba(245,158,11,.25);color:var(--hi)">#4</div>
+      <div><div style="font-size:13px;font-weight:700;color:var(--hi)">Historia · 10%</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">Poco peso, pero es la electiva más accesible para perfil humanista y la PUCV cuenta la mejor entre Historia y Ciencias.</div></div>
+      <div style="font-size:12px;letter-spacing:-2px">⭐⭐⭐</div>
+      <div class="pr-badge" style="background:var(--hil);border-color:rgba(245,158,11,.25);color:var(--hi)">MEDIA</div>
+    </div>
+    <div class="priority-row">
+      <div class="pr-rank" style="background:var(--cil);border-color:rgba(16,185,129,.25);color:var(--ci)">#5</div>
+      <div><div style="font-size:13px;font-weight:700;color:var(--ci)">Ciencias · alternativa</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">Solo si hay tiempo: rendirla da una segunda bala para ese 10%, ya que se considera el mejor de los dos puntajes.</div></div>
+      <div style="font-size:12px;letter-spacing:-2px">⭐⭐</div>
+      <div class="pr-badge" style="background:var(--cil);border-color:rgba(16,185,129,.25);color:var(--ci)">BAJA</div>
+    </div>
+  </div>
+
+  <div class="sh">Tres modos de práctica <span class="sh-tag" style="background:var(--m2l);border-color:rgba(139,92,246,.25);color:var(--m2)">+ CRONÓMETRO</span></div>
+  <div class="eje-grid">
+    <div class="eje" style="border-left-color:var(--m2)">
+      <div class="eje-icon">✏️</div>
+      <div class="eje-title" style="color:var(--m2)">Quiz A-D</div>
+      <div style="font-size:11px;color:var(--tx2);margin-top:6px;line-height:1.6">Cuatro alternativas. Marcas, ves si acertaste y lees la explicación al instante.</div>
+    </div>
+    <div class="eje" style="border-left-color:var(--ci)">
+      <div class="eje-icon">🏆</div>
+      <div class="eje-title" style="color:var(--ci)">Ensayo</div>
+      <div style="font-size:11px;color:var(--tx2);margin-top:6px;line-height:1.6">Respondes todo sin feedback, como en la prueba real. Puntaje y revisión completa al final.</div>
+    </div>
+    <div class="eje" style="border-left-color:var(--m1)">
+      <div class="eje-icon">🃏</div>
+      <div class="eje-title" style="color:var(--m1)">Flashcards</div>
+      <div style="font-size:11px;color:var(--tx2);margin-top:6px;line-height:1.6">Lees la pregunta, piensas la respuesta, giras la tarjeta y marcas si la sabías.</div>
+    </div>
+    <div class="eje" style="border-left-color:var(--hi)">
+      <div class="eje-icon">⏱️</div>
+      <div class="eje-title" style="color:var(--hi)">Cronometrado</div>
+      <div style="font-size:11px;color:var(--tx2);margin-top:6px;line-height:1.6">Mismo quiz con reloj visible. La PAES se pierde por tiempo tanto como por contenido.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COMPETENCIA LECTORA ═══ -->
+<div class="tp" id="tab-cl">
+  <div class="hero">
+    <div class="hero-orb" style="background:var(--cl);width:220px;height:220px;top:-60px;right:-60px"></div>
+    <div class="hero-eyebrow">PAES OBLIGATORIA · PONDERA 25% EN PSICOLOGÍA PUCV</div>
+    <div class="hero-h" style="color:var(--cl)">Competencia Lectora</div>
+    <div class="hero-sub">65 preguntas · 7 textos aprox. · 2h 30min · Habilidades: Localizar, Interpretar y Evaluar. No se evalúa gramática ni contenido literario memorizado: se evalúa qué haces con el texto que tienes delante.</div>
+  </div>
+  <div class="stabs">
+    <button class="stab active" onclick="showSub('cl','temario',this)">📋 Temario</button>
+    <button class="stab" onclick="showSub('cl','estrategia',this)">🎯 Estrategia</button>
+    <button class="stab" onclick="showSub('cl','practica',this)">✏️ Practicar (20)</button>
+  </div>
+
+  <div class="subtab active" id="st-cl-temario">
+    <div class="sh">Las 3 habilidades</div>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--cll);color:var(--cl)">L</div><div><div class="step-title" style="color:var(--cl)">Localizar</div><div class="step-desc">Encontrar información explícita en el texto, muchas veces reformulada con sinónimos o paráfrasis. Es la habilidad más literal: la respuesta está escrita.</div></div></div>
+      <div class="step"><div class="step-num" style="background:rgba(6,182,212,.08);color:var(--cl)">I</div><div><div class="step-title" style="color:var(--cl)">Interpretar</div><div class="step-desc">Relacionar partes del texto para construir significado: idea principal, inferencias, propósito de un párrafo, sentido de una palabra en su contexto.</div></div></div>
+      <div class="step"><div class="step-num" style="background:rgba(6,182,212,.05);color:var(--cl)">E</div><div><div class="step-title" style="color:var(--cl)">Evaluar</div><div class="step-desc">Juzgar el texto: intención comunicativa, solidez de un argumento, punto de vista del emisor, adecuación de un recurso. Es donde más se pierde puntaje.</div></div></div>
+    </div>
+
+    <div class="sh">Tipos de texto que aparecen</div>
+    <div class="eje-grid">
+      <div class="eje" style="border-left-color:var(--cl)"><div class="eje-icon">📰</div><div class="eje-title">No literarios</div><div class="eje-topics"><div class="eje-topic">Divulgación científica, crónica, reportaje, entrevista</div><div class="eje-topic">Columnas de opinión y ensayos argumentativos</div><div class="eje-topic">Tesis, argumentos, contraargumentos, hecho vs. opinión</div><div class="eje-topic">Infografías y textos con gráficos o tablas</div></div></div>
+      <div class="eje" style="border-left-color:rgba(6,182,212,.4)"><div class="eje-icon">📖</div><div class="eje-title">Literarios</div><div class="eje-topics"><div class="eje-topic">Cuento, fragmento de novela, microcuento</div><div class="eje-topic">Narrador, focalización, personajes, conflicto</div><div class="eje-topic">Tiempo del relato y espacio</div><div class="eje-topic">Figuras: metáfora, símil, antítesis, personificación, ironía</div></div></div>
+    </div>
+
+    <div class="sh">Vocabulario en contexto <span class="sh-tag" style="background:var(--cll);border-color:rgba(6,182,212,.25);color:var(--cl)">PREGUNTA FIJA</span></div>
+    <div class="ibox" style="background:var(--clb);border-color:rgba(6,182,212,.25)">
+      <span class="ibox-icon">💬</span>
+      <div><div class="ibox-title" style="color:var(--cl)">La regla de oro</div>
+      <div class="ibox-text">La alternativa correcta no es el sinónimo más elegante, es el que <strong>puede reemplazar la palabra en la oración sin cambiar el sentido ni romper la sintaxis</strong>. Reemplaza mentalmente las cuatro y lee la oración completa con cada una.</div></div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-cl-estrategia">
+    <div class="det">
+      <div class="topic-hdr">
+        <div>
+          <div class="topic-title" style="color:var(--c4)">Estrategia de rendición</div>
+          <div class="topic-sub">65 preguntas en 150 minutos · ~2,3 min por pregunta contando la lectura del texto</div>
+        </div>
+        <span class="topic-badge" style="background:rgba(14,106,148,.15);color:var(--c4)">CL 25%</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi"><div class="kpi-val" style="color:var(--cl)">65</div><div class="kpi-label">PREGUNTAS</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:var(--c4)">150</div><div class="kpi-label">MINUTOS</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:var(--c3)">~2,3</div><div class="kpi-label">MIN / PREGUNTA</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:var(--c1)">0</div><div class="kpi-label">DESCUENTO POR ERROR</div></div>
+      </div>
+
+      <div class="sec-h">Orden de trabajo por texto</div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-accent" style="background:var(--cl)"></div>
+        <div class="card-label">RUTINA DE 4 PASOS</div>
+        <div class="example">
+          <div class="example-label">CADA VEZ QUE APARECE UN TEXTO NUEVO</div>
+          <div class="example-step"><span class="step-num">1</span><span class="step-text">Lee el <strong>título y la fuente</strong>. Te dicen el tipo de texto y su propósito antes de leer una línea.</span></div>
+          <div class="example-step"><span class="step-num">2</span><span class="step-text">Lee el texto completo <strong>una vez, sin subrayar todo</strong>. Marca solo tesis, conectores de contraste y cambios de voz.</span></div>
+          <div class="example-step"><span class="step-num">3</span><span class="step-text">Responde primero las de <strong>Localizar</strong> (vuelves al texto y punto). Dejan tiempo libre para las difíciles.</span></div>
+          <div class="example-step"><span class="step-num">4</span><span class="step-text">Enfrenta las de <strong>Evaluar</strong> al final, ya con el texto entendido.</span></div>
+        </div>
+      </div>
+
+      <div class="sec-h">Cómo se descarta bien</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c5)"></div>
+          <div class="card-label">ALTERNATIVAS QUE CASI SIEMPRE SON FALSAS</div>
+          <table class="prop-table">
+            <thead><tr><th>SEÑAL</th><th>POR QUÉ FALLA</th></tr></thead>
+            <tbody>
+              <tr><td>siempre / nunca / todos</td><td>Absolutiza algo que el texto matiza</td></tr>
+              <tr><td>Verdadera pero fuera del texto</td><td>Es cierta en el mundo, no en el fragmento</td></tr>
+              <tr><td>Detalle correcto y menor</td><td>Responde a otra pregunta, no a la que se hizo</td></tr>
+              <tr><td>Copia literal de una frase</td><td>Trampa clásica: repite palabras sin responder</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c3)"></div>
+          <div class="card-label">GESTIÓN DEL TIEMPO</div>
+          <div class="tip">
+            <span class="tip-icon">⏱️</span>
+            <div class="tip-text"><strong>Regla de los 90 segundos:</strong> si una pregunta pasa de minuto y medio, marca una alternativa razonable, anótala en el cuadernillo y sigue. Volver con el texto fresco cuesta menos que quedarse pegado.</div>
+          </div>
+          <div class="tip">
+            <span class="tip-icon">✅</span>
+            <div class="tip-text"><strong>No dejes nada en blanco.</strong> La PAES no descuenta por respuesta incorrecta, así que toda pregunta sin marcar es puntaje regalado.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h">Entrenamiento entre ahora y la prueba</div>
+      <div class="card">
+        <div class="card-accent" style="background:var(--c4)"></div>
+        <div class="card-label">QUÉ HACER CADA SEMANA</div>
+        <div class="card-body">
+          Un texto argumentativo largo al día (columna de opinión de prensa sirve) resumiendo en una sola frase la tesis del autor y en otra el argumento más fuerte en contra. Ese ejercicio ataca directo la habilidad Evaluar, que es la que separa un 700 de un 800. Complétalo con un ensayo cronometrado completo cada dos semanas para entrenar resistencia lectora: 150 minutos seguidos cansan más de lo que parece.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-cl-practica"><div id="qshell-cl"></div></div>
+</div>
+
+<!-- ═══ MATEMÁTICA 1 ═══ -->
+<div class="tp" id="tab-m1">
+  <div class="hero">
+    <div class="hero-orb" style="background:var(--m1);width:220px;height:220px;top:-60px;right:-60px"></div>
+    <div class="hero-eyebrow">PAES OBLIGATORIA · PONDERA 25% EN PSICOLOGÍA PUCV</div>
+    <div class="hero-h" style="color:var(--m1)">Matemática 1</div>
+    <div class="hero-sub">65 preguntas · 2h 20min · Números, Álgebra y Funciones, Geometría, Probabilidad y Estadística. Todo el temario es de 7° a II° Medio: es materia recuperable, no matemática avanzada.</div>
+  </div>
+  <div class="stabs">
+    <button class="stab active" onclick="showSub('m1','temario',this)">📋 Temario</button>
+    <button class="stab" onclick="showSub('m1','enteros',this)">ℤ Enteros</button>
+    <button class="stab" onclick="showSub('m1','racionales',this)">ℚ Racionales</button>
+    <button class="stab" onclick="showSub('m1','porcentaje',this)">% Porcentaje</button>
+    <button class="stab" onclick="showSub('m1','potencias',this)">xⁿ Potencias</button>
+    <button class="stab" onclick="showSub('m1','jerarquia',this)">≡ Jerarquía</button>
+    <button class="stab" onclick="showSub('m1','practica',this)">✏️ Practicar (20)</button>
+  </div>
+
+  <div class="subtab active" id="st-m1-temario">
+    <div class="ibox" style="background:var(--m1b);border-color:rgba(255,92,138,.25)">
+      <span class="ibox-icon">🎯</span>
+      <div><div class="ibox-title" style="color:var(--m1)">Por qué M1 es la palanca</div>
+      <div class="ibox-text">Pondera lo mismo que Lectora (25%), pero en un perfil humanista suele ser el puntaje más bajo. Cada <strong>40 puntos</strong> que suba M1 valen <strong>10 puntos ponderados</strong>: es la vía más rápida para acercarse al corte sin tocar las notas del colegio.</div></div>
+    </div>
+
+    <div class="sh">4 habilidades evaluadas</div>
+    <div class="hab-grid">
+      <div class="hab"><div class="hab-num">01</div><div class="hab-icon">🧩</div><div class="hab-name" style="color:var(--m1)">Resolver problemas</div><div class="hab-desc">Aplicar cálculos y estrategias a situaciones rutinarias y no rutinarias.</div></div>
+      <div class="hab"><div class="hab-num">02</div><div class="hab-icon">📐</div><div class="hab-name" style="color:var(--m1)">Modelar</div><div class="hab-desc">Traducir una situación real a una expresión matemática e interpretar sus parámetros.</div></div>
+      <div class="hab"><div class="hab-num">03</div><div class="hab-icon">📊</div><div class="hab-name" style="color:var(--m1)">Representar</div><div class="hab-desc">Pasar información entre tablas, gráficos, recta numérica y plano cartesiano.</div></div>
+      <div class="hab"><div class="hab-num">04</div><div class="hab-icon">💡</div><div class="hab-name" style="color:var(--m1)">Argumentar</div><div class="hab-desc">Evaluar la validez de un procedimiento y detectar el error en un desarrollo.</div></div>
+    </div>
+
+    <div class="sh">Eje 1 — Números <span class="sh-tag" style="background:var(--m1l);border-color:rgba(255,92,138,.25);color:var(--m1)">EMPIEZA AQUÍ</span></div>
+    <div class="eje-grid">
+      <div class="eje" style="border-left-color:var(--m1)"><div class="eje-icon">ℤ</div><div class="eje-title">Enteros y racionales</div><div class="eje-topics"><div class="eje-topic">Operaciones y orden en ℤ</div><div class="eje-topic">Operaciones y comparación en ℚ</div><div class="eje-topic">Problemas contextualizados</div></div></div>
+      <div class="eje" style="border-left-color:var(--m1)"><div class="eje-icon">%</div><div class="eje-title">Porcentaje</div><div class="eje-topics"><div class="eje-topic">Concepto y cálculo</div><div class="eje-topic">Variación porcentual y descuentos sucesivos</div><div class="eje-topic">Problemas contextualizados</div></div></div>
+      <div class="eje" style="border-left-color:var(--m1)"><div class="eje-icon">xⁿ</div><div class="eje-title">Potencias y raíces</div><div class="eje-topics"><div class="eje-topic">Propiedades de potencias</div><div class="eje-topic">Descomposición de raíces en ℝ</div></div></div>
+    </div>
+
+    <div class="sh">Eje 2 — Álgebra y funciones</div>
+    <div class="eje-grid">
+      <div class="eje" style="border-left-color:rgba(255,92,138,.5)"><div class="eje-icon">🔣</div><div class="eje-title">Expresiones algebraicas</div><div class="eje-topics"><div class="eje-topic">Productos notables</div><div class="eje-topic">Factorizaciones</div><div class="eje-topic">Operatoria algebraica</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.5)"><div class="eje-icon">⚖️</div><div class="eje-title">Proporcionalidad</div><div class="eje-topics"><div class="eje-topic">Directa e inversa</div><div class="eje-topic">Problemas contextualizados</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.5)"><div class="eje-icon">📏</div><div class="eje-title">Ecuaciones e inecuaciones</div><div class="eje-topics"><div class="eje-topic">Lineales: ecuaciones e inecuaciones</div><div class="eje-topic">Sistemas 2×2</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.5)"><div class="eje-icon">📈</div><div class="eje-title">Función lineal y cuadrática</div><div class="eje-topics"><div class="eje-topic">Función lineal, afín y cuadrática</div><div class="eje-topic">Vértice, ceros e intersecciones</div></div></div>
+    </div>
+
+    <div class="sh">Eje 3 — Geometría</div>
+    <div class="eje-grid">
+      <div class="eje" style="border-left-color:rgba(255,92,138,.3)"><div class="eje-icon">📐</div><div class="eje-title">Figuras planas</div><div class="eje-topics"><div class="eje-topic">Teorema de Pitágoras</div><div class="eje-topic">Perímetro y áreas</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.3)"><div class="eje-icon">📦</div><div class="eje-title">Cuerpos geométricos</div><div class="eje-topics"><div class="eje-topic">Área y volumen de sólidos</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.3)"><div class="eje-icon">🔄</div><div class="eje-title">Transformaciones isométricas</div><div class="eje-topics"><div class="eje-topic">Rotación, traslación y reflexión</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.3)"><div class="eje-icon">🔍</div><div class="eje-title">Semejanza</div><div class="eje-topics"><div class="eje-topic">Propiedades de semejanza y escala</div></div></div>
+    </div>
+
+    <div class="sh">Eje 4 — Probabilidad y estadística <span class="sh-tag" style="background:var(--psil);border-color:rgba(67,56,202,.25);color:var(--psi)">ÚTIL EN LA CARRERA</span></div>
+    <div class="eje-grid">
+      <div class="eje" style="border-left-color:rgba(255,92,138,.15)"><div class="eje-icon">📊</div><div class="eje-title">Tablas y gráficos</div><div class="eje-topics"><div class="eje-topic">Frecuencia absoluta y relativa</div><div class="eje-topic">Promedio, moda y mediana</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.15)"><div class="eje-icon">📦</div><div class="eje-title">Medidas de posición</div><div class="eje-topics"><div class="eje-topic">Cuartiles y percentiles</div><div class="eje-topic">Diagrama de cajón</div></div></div>
+      <div class="eje" style="border-left-color:rgba(255,92,138,.15)"><div class="eje-icon">🎲</div><div class="eje-title">Reglas de probabilidad</div><div class="eje-topics"><div class="eje-topic">Probabilidad de un evento</div><div class="eje-topic">Regla aditiva y multiplicativa</div></div></div>
+    </div>
+    <div class="ibox" style="background:var(--psib);border-color:rgba(67,56,202,.2)">
+      <span class="ibox-icon">Ψ</span>
+      <div><div class="ibox-title" style="color:var(--psi)">Dato para el ánimo</div>
+      <div class="ibox-text">Este eje es literalmente la base de Estadística I y de Metodología de la Investigación en Psicología. Estudiarlo bien ahora es adelantar primer año, no solo dar una prueba.</div></div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-m1-enteros">
+    <div class="det">
+      <div class="topic-hdr">
+        <div>
+          <div class="topic-title" style="color:var(--c1)">Números enteros</div>
+          <div class="topic-sub">ℤ = {..., −3, −2, −1, 0, 1, 2, 3, ...} · Operaciones · Valor absoluto</div>
+        </div>
+        <span class="topic-badge" style="background:rgba(232,90,32,.15);color:var(--c1)">ℤ ENTEROS</span>
+      </div>
+      <div class="grid-4">
+        <div class="kpi"><div class="kpi-val" style="color:var(--c1)">∞</div><div class="kpi-label">CONJUNTO INFINITO</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:var(--c2)">0</div><div class="kpi-label">NEUTRO ADITIVO</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:var(--c3)">1</div><div class="kpi-label">NEUTRO MULT.</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:var(--c4)">|a|</div><div class="kpi-label">VALOR ABSOLUTO</div></div>
+      </div>
+
+      <div class="sec-h">Recta numérica <span class="sec-tag" style="background:rgba(232,90,32,.15);color:var(--c1)">VISUALIZACIÓN</span></div>
+      <div class="recta">
+        <svg viewBox="0 0 500 80" width="500" height="80">
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94A3B8"/></marker></defs>
+          <line x1="20" y1="40" x2="480" y2="40" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>
+          <g font-family="JetBrains Mono,monospace" font-size="12">
+            <line x1="80" y1="35" x2="80" y2="45" stroke="#D63A61" stroke-width="2"/>
+            <text x="80" y="62" text-anchor="middle" fill="#D63A61">−3</text>
+            <line x1="140" y1="35" x2="140" y2="45" stroke="#D63A61" stroke-width="2"/>
+            <text x="140" y="62" text-anchor="middle" fill="#D63A61">−2</text>
+            <line x1="200" y1="35" x2="200" y2="45" stroke="#D63A61" stroke-width="2"/>
+            <text x="200" y="62" text-anchor="middle" fill="#D63A61">−1</text>
+            <line x1="260" y1="30" x2="260" y2="50" stroke="#00A876" stroke-width="3"/>
+            <text x="260" y="66" text-anchor="middle" fill="#00A876" font-weight="bold">0</text>
+            <line x1="320" y1="35" x2="320" y2="45" stroke="#0E6A94" stroke-width="2"/>
+            <text x="320" y="62" text-anchor="middle" fill="#0E6A94">1</text>
+            <line x1="380" y1="35" x2="380" y2="45" stroke="#0E6A94" stroke-width="2"/>
+            <text x="380" y="62" text-anchor="middle" fill="#0E6A94">2</text>
+            <line x1="440" y1="35" x2="440" y2="45" stroke="#0E6A94" stroke-width="2"/>
+            <text x="440" y="62" text-anchor="middle" fill="#0E6A94">3</text>
+            <text x="200" y="20" text-anchor="middle" fill="#D63A61" font-size="10">NEGATIVOS</text>
+            <text x="380" y="20" text-anchor="middle" fill="#0E6A94" font-size="10">POSITIVOS</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="sec-h">Valor absoluto</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c2)"></div>
+          <div class="card-label">DEFINICIÓN</div>
+          <div class="formula-title">VALOR ABSOLUTO</div>
+          <div class="formula">|a| = a, si a ≥ 0
+|a| = −a, si a &lt; 0</div>
+          <div class="card-body">Es la <strong>distancia</strong> de un número al cero en la recta. Siempre es positivo o cero.</div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c3)"></div>
+          <div class="card-label">EJEMPLOS</div>
+          <div class="example">
+            <div class="example-label">CÁLCULO</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">|−7| = 7</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">|5| = 5</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span class="step-text"><span class="step-math">|0| = 0</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span class="step-text"><span class="step-math">|−3| + |4| = 7</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h">Operatoria</div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-accent" style="background:var(--c1)"></div>
+        <div class="card-label">SUMA Y RESTA</div>
+        <table class="prop-table">
+          <thead><tr><th>CASO</th><th>REGLA</th><th>EJEMPLO</th></tr></thead>
+          <tbody>
+            <tr><td>(+) + (+)</td><td>Se suman, resultado positivo</td><td>3 + 5 = 8</td></tr>
+            <tr><td>(−) + (−)</td><td>Se suman, resultado negativo</td><td>−3 + (−5) = −8</td></tr>
+            <tr><td>(+) + (−)</td><td>Se restan, signo del mayor valor absoluto</td><td>7 + (−3) = 4</td></tr>
+            <tr><td>a − (−b)</td><td>Menos por menos da más</td><td>5 − (−2) = 7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-accent" style="background:var(--c2)"></div>
+        <div class="card-label">MULTIPLICACIÓN Y DIVISIÓN</div>
+        <div class="grid-2" style="margin-top:8px">
+          <div>
+            <div class="formula-title">LEY DE SIGNOS</div>
+            <div class="formula">(+)(+) = (+)
+(−)(−) = (+)
+(+)(−) = (−)
+(−)(+) = (−)</div>
+          </div>
+          <div class="example">
+            <div class="example-label">EJEMPLOS</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">(−3) × (−4) = 12</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">(−6) × 2 = −12</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span class="step-text"><span class="step-math">(−15) ÷ (−3) = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span class="step-text"><span class="step-math">(−20) ÷ 4 = −5</span></span></div>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">🎯</span>
+          <div class="tip-text"><strong>Atajo:</strong> cuenta los signos negativos del producto. Cantidad par → resultado positivo. Cantidad impar → resultado negativo.</div>
+        </div>
+      </div>
+
+      <div class="sec-h">Ejercicio guiado</div>
+      <div class="card">
+        <div class="card-accent" style="background:var(--c5)"></div>
+        <div class="card-label">PROBLEMA TIPO PAES</div>
+        <div class="card-title">(−3) × (−2) + (−4) × 3 − |−5|</div>
+        <div class="example" style="margin-top:12px">
+          <div class="example-label">DESARROLLO</div>
+          <div class="example-step"><span class="step-num">1</span><span class="step-text">Multiplicaciones: <span class="step-math">(−3)×(−2) = 6</span> y <span class="step-math">(−4)×3 = −12</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span class="step-text">Valor absoluto: <span class="step-math">|−5| = 5</span></span></div>
+          <div class="example-step"><span class="step-num">3</span><span class="step-text"><span class="step-math">6 − 12 − 5 = −11</span></span></div>
+          <div style="margin-top:8px;padding:8px 12px;background:rgba(0,168,118,.1);border-radius:8px;font-family:'JetBrains Mono',monospace;color:#00875E;font-size:14px;font-weight:700">Respuesta: −11</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-m1-racionales">
+    <div class="det">
+      <div class="topic-hdr">
+        <div>
+          <div class="topic-title" style="color:var(--c2)">Números racionales</div>
+          <div class="topic-sub">ℚ = {p/q | p, q ∈ ℤ, q ≠ 0} · Fracciones · Decimales · Comparación</div>
+        </div>
+        <span class="topic-badge" style="background:rgba(185,134,0,.15);color:#8A6400">ℚ RACIONALES</span>
+      </div>
+      <div class="sec-h">Simplificar y comparar</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c2)"></div>
+          <div class="card-label">SIMPLIFICACIÓN</div>
+          <div class="card-body" style="margin-bottom:10px">Divide numerador y denominador por su MCD.</div>
+          <div class="example">
+            <div class="example-label">EJEMPLO</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">12/18</span> → MCD(12,18) = 6</span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">12÷6 / 18÷6 = 2/3</span></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c1)"></div>
+          <div class="card-label">COMPARAR DOS FRACCIONES</div>
+          <div class="formula">a/b vs c/d  →  compara a·d con b·c</div>
+          <div class="tip">
+            <span class="tip-icon">💡</span>
+            <div class="tip-text"><strong>Producto cruzado:</strong> 3/5 vs 4/7 → 3·7 = 21 y 5·4 = 20. Como 21 &gt; 20, entonces 3/5 &gt; 4/7. Más rápido que buscar denominador común.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h">Operaciones</div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-accent" style="background:var(--c3)"></div>
+        <div class="card-label">SUMA Y RESTA</div>
+        <div class="formula">a/b ± c/d = (a·d ± c·b) / (b·d)</div>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="example">
+            <div class="example-label">MISMO DENOMINADOR</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">2/7 + 3/7 = 5/7</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text">Solo se suman los numeradores</span></div>
+          </div>
+          <div class="example">
+            <div class="example-label">DISTINTO DENOMINADOR</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">1/3 + 1/4</span> → MCM(3,4) = 12</span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">4/12 + 3/12 = 7/12</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-accent" style="background:var(--c4)"></div>
+        <div class="card-label">MULTIPLICACIÓN Y DIVISIÓN</div>
+        <div class="grid-2">
+          <div>
+            <div class="formula-title">MULTIPLICACIÓN</div>
+            <div class="formula">a/b × c/d = (a·c)/(b·d)</div>
+            <div class="example" style="margin-top:8px">
+              <div class="example-label">EJEMPLO</div>
+              <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">2/3 × 3/4 = 6/12 = 1/2</span></span></div>
+            </div>
+          </div>
+          <div>
+            <div class="formula-title">DIVISIÓN</div>
+            <div class="formula">a/b ÷ c/d = a/b × d/c</div>
+            <div class="example" style="margin-top:8px">
+              <div class="example-label">EJEMPLO</div>
+              <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">2/3 ÷ 4/5 = 10/12 = 5/6</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">🎯</span>
+          <div class="tip-text"><strong>Dividir es multiplicar por el inverso:</strong> da vuelta la segunda fracción y cambia ÷ por ×.</div>
+        </div>
+      </div>
+
+      <div class="sec-h">Decimales</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c5)"></div>
+          <div class="card-label">FRACCIÓN → DECIMAL</div>
+          <div class="example">
+            <div class="example-label">DIVIDE NUMERADOR ÷ DENOMINADOR</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">3/4 = 0,75</span> (exacto)</span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">1/3 = 0,333…</span> (periódico)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span class="step-text"><span class="step-math">5/6 = 0,8333…</span> (semiperiódico)</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c1)"></div>
+          <div class="card-label">DECIMAL → FRACCIÓN</div>
+          <div class="example">
+            <div class="example-label">PASOS</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">0,75 = 75/100 = 3/4</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">0,125 = 125/1000 = 1/8</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span class="step-text">Simplifica dividiendo por el MCD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-m1-porcentaje">
+    <div class="det">
+      <div class="topic-hdr">
+        <div>
+          <div class="topic-title" style="color:var(--c3)">Porcentaje y proporción</div>
+          <div class="topic-sub">El contenido con más preguntas por minuto de estudio en toda la M1</div>
+        </div>
+        <span class="topic-badge" style="background:rgba(0,168,118,.15);color:#00875E">% ALTA FRECUENCIA</span>
+      </div>
+
+      <div class="sec-h">Las tres preguntas de siempre</div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-accent" style="background:var(--c3)"></div>
+        <div class="card-label">FÓRMULAS BASE</div>
+        <div class="formula">El x% de N   =  N · x/100
+¿Qué % es A de B?  =  (A/B) · 100
+Si el x% de N es A →  N = A ÷ (x/100)</div>
+        <div class="example">
+          <div class="example-label">EJEMPLO TIPO PAES</div>
+          <div class="example-step"><span class="step-num">1</span><span class="step-text">"El 30% de un número es 90". Entonces <span class="step-math">N = 90 ÷ 0,30 = 300</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span class="step-text">El 50% de 300 es <span class="step-math">150</span></span></div>
+        </div>
+      </div>
+
+      <div class="sec-h">Variación porcentual</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c2)"></div>
+          <div class="card-label">SUBIDAS Y BAJADAS</div>
+          <div class="formula">Variación % = (final − inicial)/inicial · 100
+Aumentar x%  → multiplicar por (1 + x/100)
+Disminuir x% → multiplicar por (1 − x/100)</div>
+          <div class="card-body">Un precio que sube de 800 a 1000: (1000−800)/800 · 100 = <strong>25%</strong>.</div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c5)"></div>
+          <div class="card-label">LA TRAMPA MÁS FRECUENTE</div>
+          <div class="tip">
+            <span class="tip-icon">⚠️</span>
+            <div class="tip-text"><strong>Subir 20% y luego bajar 20% no devuelve al valor original.</strong><br>100 → +20% → 120 → −20% → 96. Los porcentajes sucesivos se multiplican: 1,20 × 0,80 = 0,96, es decir, una caída neta del 4%.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h">Proporcionalidad</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c4)"></div>
+          <div class="card-label">DIRECTA</div>
+          <div class="formula">y/x = k  →  y = k · x</div>
+          <div class="card-body">Si una crece, la otra crece en la misma razón. Ej: y = 12 cuando x = 4 → k = 3, entonces con x = 7, y = 21.</div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c1)"></div>
+          <div class="card-label">INVERSA</div>
+          <div class="formula">x · y = k</div>
+          <div class="card-body">Si una crece, la otra decrece. Ej: 6 obreros tardan 10 días → k = 60; con 12 obreros, 60/12 = 5 días.</div>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🚀</span>
+        <div class="tip-text"><strong>Test rápido:</strong> pregúntate "si duplico x, ¿y se duplica o se reduce a la mitad?". Se duplica → directa. Se reduce → inversa.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-m1-potencias">
+    <div class="det">
+      <div class="topic-hdr">
+        <div>
+          <div class="topic-title" style="color:var(--c3)">Potencias y raíces</div>
+          <div class="topic-sub">aⁿ · Propiedades · Notación científica · Raíces en ℝ</div>
+        </div>
+        <span class="topic-badge" style="background:rgba(0,168,118,.15);color:#00875E">xⁿ POTENCIAS</span>
+      </div>
+      <div class="sec-h">Propiedades <span class="sec-tag" style="background:rgba(232,90,32,.15);color:var(--c1)">MEMORIZAR</span></div>
+      <table class="prop-table" style="margin-bottom:14px">
+        <thead><tr><th>PROPIEDAD</th><th>FÓRMULA</th><th>EJEMPLO</th></tr></thead>
+        <tbody>
+          <tr><td>Producto misma base</td><td>aᵐ · aⁿ = aᵐ⁺ⁿ</td><td>2³ · 2⁴ = 2⁷ = 128</td></tr>
+          <tr><td>División misma base</td><td>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</td><td>3⁵ ÷ 3² = 27</td></tr>
+          <tr><td>Potencia de potencia</td><td>(aᵐ)ⁿ = aᵐ·ⁿ</td><td>(2³)² = 64</td></tr>
+          <tr><td>Potencia de producto</td><td>(a·b)ⁿ = aⁿ·bⁿ</td><td>(2·3)² = 36</td></tr>
+          <tr><td>Potencia de cociente</td><td>(a/b)ⁿ = aⁿ/bⁿ</td><td>(2/3)² = 4/9</td></tr>
+          <tr><td>Exponente cero</td><td>a⁰ = 1 (a ≠ 0)</td><td>5⁰ = 1</td></tr>
+          <tr><td>Exponente negativo</td><td>a⁻ⁿ = 1/aⁿ</td><td>2⁻³ = 1/8</td></tr>
+          <tr><td>Exponente fraccionario</td><td>a^(1/n) = ⁿ√a</td><td>8^(1/3) = 2</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c5)"></div>
+          <div class="card-label">BASE NEGATIVA</div>
+          <div class="formula">(−a)ⁿ:
+ n par   → resultado positivo
+ n impar → resultado negativo</div>
+          <div class="example" style="margin-top:10px">
+            <div class="example-label">EJEMPLOS</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">(−2)⁴ = 16</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">(−2)³ = −8</span></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c1)"></div>
+          <div class="card-label">TRAMPA FRECUENTE</div>
+          <div class="tip" style="margin-top:8px">
+            <span class="tip-icon">⚠️</span>
+            <div class="tip-text"><strong>−2⁴ no es igual a (−2)⁴</strong><br><br><strong>−2⁴ = −(2⁴) = −16</strong>: el signo queda fuera.<br><br><strong>(−2)⁴ = +16</strong>: el signo entra en la potencia.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sec-h">Raíces y notación científica</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-accent" style="background:var(--c4)"></div>
+          <div class="card-label">RAÍCES</div>
+          <div class="formula">√(a·b) = √a · √b
+√(a/b) = √a / √b
+√(a²) = |a|</div>
+          <div class="example" style="margin-top:8px">
+            <div class="example-label">SIMPLIFICAR</div>
+            <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">√72 = √(36·2) = 6√2</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">√48 = √(16·3) = 4√3</span></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:var(--c2)"></div>
+          <div class="card-label">NOTACIÓN CIENTÍFICA · a × 10ⁿ con 1 ≤ a &lt; 10</div>
+          <table class="prop-table">
+            <thead><tr><th>NÚMERO</th><th>NOTACIÓN</th></tr></thead>
+            <tbody>
+              <tr><td>3.400.000</td><td>3,4 × 10⁶</td></tr>
+              <tr><td>0,000052</td><td>5,2 × 10⁻⁵</td></tr>
+              <tr><td>−750.000</td><td>−7,5 × 10⁵</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-m1-jerarquia">
+    <div class="det">
+      <div class="topic-hdr">
+        <div>
+          <div class="topic-title" style="color:var(--c4)">Jerarquía de operaciones</div>
+          <div class="topic-sub">El orden correcto para resolver cualquier expresión. Se evalúa en toda la prueba, aunque no sea el tema de la pregunta.</div>
+        </div>
+        <span class="topic-badge" style="background:rgba(14,106,148,.15);color:var(--c4)">ORDEN</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+        <div class="card" style="border-color:var(--c5)">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="background:var(--c5);color:#fff;font-size:20px;font-weight:900;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">1°</div>
+            <div><div style="font-size:15px;font-weight:700">Paréntesis y agrupaciones</div><div style="font-size:12px;color:var(--tx2);margin-top:2px">( ), [ ], { } — de adentro hacia afuera</div></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--c1)">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="background:var(--c1);color:#fff;font-size:20px;font-weight:900;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">2°</div>
+            <div><div style="font-size:15px;font-weight:700">Potencias y raíces</div><div style="font-size:12px;color:var(--tx2);margin-top:2px">Antes de multiplicar y dividir</div></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--c2)">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="background:var(--c2);color:#fff;font-size:20px;font-weight:900;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">3°</div>
+            <div><div style="font-size:15px;font-weight:700">Multiplicación y división</div><div style="font-size:12px;color:var(--tx2);margin-top:2px">De izquierda a derecha, con igual prioridad</div></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--c3)">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="background:var(--c3);color:#fff;font-size:20px;font-weight:900;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">4°</div>
+            <div><div style="font-size:15px;font-weight:700">Suma y resta</div><div style="font-size:12px;color:var(--tx2);margin-top:2px">De izquierda a derecha, al final</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h">Ejemplos resueltos</div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-accent" style="background:var(--c1)"></div>
+        <div class="card-label">NIVEL MEDIO</div>
+        <div class="card-title" style="font-family:'JetBrains Mono',monospace;color:#8A6400">2 + 3 × 4 − 2²</div>
+        <div class="example" style="margin-top:12px">
+          <div class="example-label">DESARROLLO</div>
+          <div class="example-step"><span class="step-num">1</span><span class="step-text">Potencia: <span class="step-math">2² = 4</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span class="step-text">Multiplicación: <span class="step-math">3 × 4 = 12</span></span></div>
+          <div class="example-step"><span class="step-num">3</span><span class="step-text"><span class="step-math">2 + 12 − 4 = 10</span></span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-accent" style="background:var(--c5)"></div>
+        <div class="card-label">NIVEL PAES</div>
+        <div class="card-title" style="font-family:'JetBrains Mono',monospace;color:#8A6400">[3 + (2² − 1)] × 2 − 8 ÷ 4</div>
+        <div class="example" style="margin-top:12px">
+          <div class="example-label">DESARROLLO</div>
+          <div class="example-step"><span class="step-num">1</span><span class="step-text"><span class="step-math">2² = 4</span> → [3 + (4 − 1)] × 2 − 8 ÷ 4</span></div>
+          <div class="example-step"><span class="step-num">2</span><span class="step-text"><span class="step-math">4 − 1 = 3</span> → [3 + 3] × 2 − 8 ÷ 4</span></div>
+          <div class="example-step"><span class="step-num">3</span><span class="step-text"><span class="step-math">6 × 2 = 12</span> y <span class="step-math">8 ÷ 4 = 2</span></span></div>
+          <div class="example-step"><span class="step-num">4</span><span class="step-text"><span class="step-math">12 − 2 = 10</span></span></div>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🚀</span>
+        <div class="tip-text"><strong>Nemotecnia:</strong> Paréntesis → Potencias → Multiplicación/División → Suma/Resta. <strong>PPMDS</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subtab" id="st-m1-practica"><div id="qshell-m1"></div></div>
+</div>
+
+<!-- ═══ HISTORIA ═══ -->
+<div class="tp" id="tab-historia">
+  <div class="hero">
+    <div class="hero-orb" style="background:var(--hi);width:220px;height:220px;top:-60px;right:-60px"></div>
+    <div class="hero-eyebrow">PAES ELECTIVA · PONDERA 10% EN PSICOLOGÍA PUCV</div>
+    <div class="hero-h" style="color:var(--hi)">Historia y Ciencias Sociales</div>
+    <div class="hero-sub">65 preguntas · 2h · Tres ejes: Historia, Formación Ciudadana y Sistema Económico. Se evalúa análisis de fuentes y pensamiento crítico más que memoria de fechas.</div>
+  </div>
+  <div class="stabs">
+    <button class="stab active" onclick="showSub('hi','temario',this)">📋 Temario</button>
+    <button class="stab" onclick="showSub('hi','practica',this)">✏️ Practicar (20)</button>
+  </div>
+  <div class="subtab active" id="st-hi-temario">
+    <div class="sh">3 habilidades</div>
+    <div class="hab-grid">
+      <div class="hab"><div class="hab-num">01</div><div class="hab-icon">🕰️</div><div class="hab-name" style="color:var(--hi)">Pensamiento temporal y espacial</div><div class="hab-desc">Ubicar procesos en el tiempo y el territorio, y reconocer continuidades y cambios.</div></div>
+      <div class="hab"><div class="hab-num">02</div><div class="hab-icon">📜</div><div class="hab-name" style="color:var(--hi)">Análisis de fuentes</div><div class="hab-desc">Leer documentos, gráficos, mapas y caricaturas: qué dicen, quién los produce y con qué intención.</div></div>
+      <div class="hab"><div class="hab-num">03</div><div class="hab-icon">⚖️</div><div class="hab-name" style="color:var(--hi)">Pensamiento crítico</div><div class="hab-desc">Contrastar interpretaciones, evaluar argumentos y distinguir hecho de opinión.</div></div>
+    </div>
+
+    <div class="sh">Los 3 ejes temáticos</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+      <div class="eje" style="border-left-color:var(--hi)"><div class="eje-title" style="color:var(--hi)">1 · Historia: mundo, América y Chile</div><div class="eje-topics">
+        <div class="eje-topic">Revoluciones liberales y formación del Estado-nación en el siglo XIX</div>
+        <div class="eje-topic">Chile s. XIX: organización de la República, economía exportadora, Guerra del Pacífico</div>
+        <div class="eje-topic">Cuestión social, industrialización y movimiento obrero</div>
+        <div class="eje-topic">Primera mitad s. XX: guerras mundiales, totalitarismos, crisis de 1929, Estado de bienestar e ISI</div>
+        <div class="eje-topic">Segunda mitad s. XX: Guerra Fría, descolonización, ONU y DD.HH.</div>
+        <div class="eje-topic">Chile 1970-1990: quiebre democrático, dictadura militar y transición</div>
+      </div></div>
+      <div class="eje" style="border-left-color:rgba(245,158,11,.5)"><div class="eje-title" style="color:var(--hi)">2 · Formación ciudadana</div><div class="eje-topics">
+        <div class="eje-topic">Estado de Derecho, democracia, soberanía y ciudadanía</div>
+        <div class="eje-topic">Institucionalidad chilena: poderes del Estado y órganos autónomos</div>
+        <div class="eje-topic">Sistema judicial y acceso a la justicia</div>
+        <div class="eje-topic">Derechos humanos y mecanismos de protección</div>
+      </div></div>
+      <div class="eje" style="border-left-color:rgba(245,158,11,.3)"><div class="eje-title" style="color:var(--hi)">3 · Sistema económico</div><div class="eje-topics">
+        <div class="eje-topic">Mercado: oferta, demanda y formación de precios</div>
+        <div class="eje-topic">Rol del Estado, impuestos y política monetaria</div>
+        <div class="eje-topic">Indicadores: PIB, IPC, inflación, desempleo</div>
+        <div class="eje-topic">Trabajo, derechos laborales y desigualdad</div>
+      </div></div>
+    </div>
+
+    <div class="ibox" style="background:var(--hib);border-color:rgba(245,158,11,.25)">
+      <span class="ibox-icon">📜</span>
+      <div><div class="ibox-title" style="color:var(--hi)">Cómo se aprovecha esta prueba</div>
+      <div class="ibox-text">Pondera solo 10%, así que no compite con M1 por horas de estudio. El mejor uso es entrenar <strong>análisis de fuentes</strong>, que además es la misma habilidad que pide Competencia Lectora en las preguntas de Evaluar: estudiar Historia también sube CL.</div></div>
+    </div>
+  </div>
+  <div class="subtab" id="st-hi-practica"><div id="qshell-hi"></div></div>
+</div>
+
+<!-- ═══ CIENCIAS ═══ -->
+<div class="tp" id="tab-ciencias">
+  <div class="hero">
+    <div class="hero-orb" style="background:var(--ci);width:220px;height:220px;top:-60px;right:-60px"></div>
+    <div class="hero-eyebrow">PAES ELECTIVA ALTERNATIVA · SE CUENTA LA MEJOR DE LAS DOS</div>
+    <div class="hero-h" style="color:var(--ci)">Ciencias</div>
+    <div class="hero-sub">80 preguntas · 2h 40min · Módulo común (Biología, Física y Química) + un módulo electivo. Para Psicología, el módulo de Biología es el más cercano al perfil de la carrera.</div>
+  </div>
+  <div class="stabs">
+    <button class="stab active" onclick="showSub('ci','temario',this)">📋 Temario</button>
+    <button class="stab" onclick="showSub('ci','practica',this)">✏️ Practicar (20)</button>
+  </div>
+  <div class="subtab active" id="st-ci-temario">
+    <div class="ibox" style="background:var(--cib);border-color:rgba(16,185,129,.25)">
+      <span class="ibox-icon">Ψ</span>
+      <div><div class="ibox-title" style="color:var(--ci)">¿Conviene rendirla?</div>
+      <div class="ibox-text">Solo si sobra tiempo después de M1 y Lectora. Como la PUCV considera el mejor puntaje entre Historia y Ciencias, rendir ambas es un seguro para ese 10%. Si el tiempo es escaso, concentrarse en una sola electiva rinde más.</div></div>
+    </div>
+    <div class="sh">Módulo común</div>
+    <div class="eje-grid">
+      <div class="eje" style="border-left-color:var(--ci)"><div class="eje-icon">🧬</div><div class="eje-title" style="color:var(--ci)">Biología</div><div class="eje-topics"><div class="eje-topic">Célula: estructura y función</div><div class="eje-topic">Sistema nervioso y hormonal</div><div class="eje-topic">Herencia, genética y evolución</div></div></div>
+      <div class="eje" style="border-left-color:var(--ci)"><div class="eje-icon">⚡</div><div class="eje-title" style="color:var(--ci)">Física</div><div class="eje-topics"><div class="eje-topic">MRU, MRUA y leyes de Newton</div><div class="eje-topic">Ondas y sonido</div><div class="eje-topic">Electricidad y ley de Ohm</div></div></div>
+      <div class="eje" style="border-left-color:var(--ci)"><div class="eje-icon">⚗️</div><div class="eje-title" style="color:var(--ci)">Química</div><div class="eje-topics"><div class="eje-topic">Estructura atómica y tabla periódica</div><div class="eje-topic">Enlaces y reacciones</div><div class="eje-topic">Química orgánica básica</div></div></div>
+      <div class="eje" style="border-left-color:rgba(16,185,129,.4)"><div class="eje-icon">🔬</div><div class="eje-title" style="color:var(--ci)">Habilidades científicas</div><div class="eje-topics"><div class="eje-topic">Formular preguntas e hipótesis</div><div class="eje-topic">Interpretar evidencia y gráficos</div><div class="eje-topic">Evaluar diseños experimentales</div></div></div>
+    </div>
+    <div class="ibox" style="background:var(--psib);border-color:rgba(67,56,202,.2)">
+      <span class="ibox-icon">🧠</span>
+      <div><div class="ibox-title" style="color:var(--psi)">Conexión con Psicología</div>
+      <div class="ibox-text">Sistema nervioso, sinapsis, neurotransmisores y método experimental reaparecen en Neurociencias y Psicobiología de primer año. Si rindes Ciencias, este es el contenido que más se reutiliza.</div></div>
+    </div>
+  </div>
+  <div class="subtab" id="st-ci-practica"><div id="qshell-ci"></div></div>
+</div>
+
+<!-- ═══ SIMULADOR ═══ -->
+<div class="tp" id="tab-simulador">
+  <div class="hero">
+    <div class="hero-orb" style="background:var(--psi);width:200px;height:200px;top:-50px;right:-50px"></div>
+    <div class="hero-orb" style="background:var(--cl);width:140px;height:140px;bottom:-30px;left:30%"></div>
+    <div class="hero-eyebrow">ESTRATEGIA · PONDERACIÓN PSICOLOGÍA PUCV</div>
+    <div class="hero-h">Simulador de puntaje</div>
+    <div class="hero-sub">Ajusta cada puntaje y mira cómo se mueve el ponderado. La electiva usa automáticamente el mejor puntaje entre Historia y Ciencias.</div>
+  </div>
+
+  <div class="sim">
+    <div class="sim-title">⊙ Ponderación Psicología PUCV</div>
+    <div class="sim-note">NEM 20% · Ranking 20% · Competencia Lectora 25% · Matemática 1 25% · Historia o Ciencias 10%. Escala de puntajes PAES: 100 a 1000.</div>
+    <div class="sim-inputs">
+      <div class="sim-row"><span class="sim-label">NEM (escala PAES)</span><div class="sim-bw"><input class="sim-input" id="s-nem" type="number" min="100" max="1000" value="820" oninput="calcPond()"><div class="sim-minibar"><div class="sim-minifill" id="bar-nem" style="background:var(--tx2)"></div></div></div><span class="sim-pct">20%</span></div>
+      <div class="sim-row"><span class="sim-label">Ranking de notas</span><div class="sim-bw"><input class="sim-input" id="s-rank" type="number" min="100" max="1000" value="820" oninput="calcPond()"><div class="sim-minibar"><div class="sim-minifill" id="bar-rank" style="background:var(--tx2)"></div></div></div><span class="sim-pct">20%</span></div>
+      <div class="sim-row"><span class="sim-label" style="color:var(--cl)">Competencia Lectora</span><div class="sim-bw"><input class="sim-input" id="s-cl" type="number" min="100" max="1000" value="773" oninput="calcPond()"><div class="sim-minibar"><div class="sim-minifill" id="bar-cl" style="background:var(--cl)"></div></div></div><span class="sim-pct">25%</span></div>
+      <div class="sim-row"><span class="sim-label" style="color:var(--m1)">Matemática 1</span><div class="sim-bw"><input class="sim-input" id="s-m1" type="number" min="100" max="1000" value="487" oninput="calcPond()"><div class="sim-minibar"><div class="sim-minifill" id="bar-m1" style="background:var(--m1)"></div></div></div><span class="sim-pct">25%</span></div>
+      <div class="sim-row"><span class="sim-label" style="color:var(--hi)">Historia</span><div class="sim-bw"><input class="sim-input" id="s-hi" type="number" min="100" max="1000" value="683" oninput="calcPond()"><div class="sim-minibar"><div class="sim-minifill" id="bar-hi" style="background:var(--hi)"></div></div></div><span class="sim-pct" id="pct-hi">10%</span></div>
+      <div class="sim-row"><span class="sim-label" style="color:var(--ci)">Ciencias</span><div class="sim-bw"><input class="sim-input" id="s-ci" type="number" min="100" max="1000" value="0" oninput="calcPond()"><div class="sim-minibar"><div class="sim-minifill" id="bar-ci" style="background:var(--ci)"></div></div></div><span class="sim-pct" id="pct-ci">—</span></div>
+      <div class="sim-row"><span class="sim-label" style="color:var(--psi)">Meta (último matriculado)</span><div class="sim-bw"><input class="sim-input" id="s-meta" type="number" min="100" max="1000" value="768" oninput="calcPond()"><div class="sim-minibar"><div class="sim-minifill" id="bar-meta" style="background:var(--psi)"></div></div></div><span class="sim-pct">meta</span></div>
+    </div>
+
+    <div class="sim-result">
+      <div class="sim-orb" id="sim-orb"></div>
+      <div class="sim-score-label">PUNTAJE PONDERADO ESTIMADO</div>
+      <div class="sim-score" id="sim-total">—</div>
+      <div class="sim-msg" id="sim-msg"></div>
+      <div class="sim-bdown">
+        <div class="sim-bk"><div class="sim-bkv" id="bk-nem" style="color:var(--tx2)">—</div><div class="sim-bkl">NEM 20%</div></div>
+        <div class="sim-bk"><div class="sim-bkv" id="bk-rank" style="color:var(--tx2)">—</div><div class="sim-bkl">RANK 20%</div></div>
+        <div class="sim-bk"><div class="sim-bkv" id="bk-cl" style="color:var(--cl)">—</div><div class="sim-bkl">CL 25%</div></div>
+        <div class="sim-bk"><div class="sim-bkv" id="bk-m1" style="color:var(--m1)">—</div><div class="sim-bkl">M1 25%</div></div>
+        <div class="sim-bk"><div class="sim-bkv" id="bk-el" style="color:var(--hi)">—</div><div class="sim-bkl" id="bk-el-l">ELECTIVA 10%</div></div>
+      </div>
+    </div>
+
+    <div class="gap-grid">
+      <div class="gapc">
+        <div class="gapv" id="gap-val" style="color:var(--ing)">—</div>
+        <div class="gapl">BRECHA A LA META</div>
+        <div class="gaph" id="gap-hint">—</div>
+      </div>
+      <div class="gapc">
+        <div class="gapv" id="need-m1" style="color:var(--m1)">—</div>
+        <div class="gapl">M1 NECESARIO</div>
+        <div class="gaph">Puntaje de M1 que cierra la brecha si todo lo demás se mantiene igual.</div>
+      </div>
+      <div class="gapc">
+        <div class="gapv" id="req-485" style="color:var(--ci)">—</div>
+        <div class="gapl">PROMEDIO CL + M1</div>
+        <div class="gaph" id="req-hint">La Escuela de Psicología PUCV informa un mínimo de 485 puntos en el promedio de Lectora y Matemática.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ibox" style="background:var(--m2l);border-color:rgba(139,92,246,.25)">
+    <span class="ibox-icon">📌</span>
+    <div><div class="ibox-title" style="color:var(--m2)">Sobre los números precargados</div>
+    <div class="ibox-text">Vienen cargados los puntajes de ensayo y una estimación de NEM en escala PAES; el Ranking está igualado al NEM como referencia y debe ajustarse con el dato real del colegio. La meta de 768 corresponde al último matriculado registrado en la hoja de la carrera y <strong>no</strong> es un dato oficial DEMRE: verifícalo en la publicación de puntajes de corte de la PUCV.</div></div>
+  </div>
+</div>
+
+<!-- ═══ REQUISITOS PUCV ═══ -->
+<div class="tp" id="tab-pucv">
+  <div class="hero">
+    <div class="hero-orb" style="background:var(--psi);width:220px;height:220px;top:-60px;right:-60px"></div>
+    <div class="hero-eyebrow">PONTIFICIA UNIVERSIDAD CATÓLICA DE VALPARAÍSO</div>
+    <div class="hero-h">Requisitos de la carrera</div>
+    <div class="hero-sub">Lo que hay que cumplir para que la postulación a Psicología PUCV sea válida, y dónde confirmar cada dato antes de postular.</div>
+  </div>
+
+  <div class="sh">Reglas de la carrera</div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>FACTOR</th><th>DETALLE</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--psi);font-weight:700">Pruebas obligatorias</td><td>Competencia Lectora y Competencia Matemática 1. <strong>M2 no se exige</strong> para esta carrera.</td></tr>
+      <tr><td style="color:var(--psi);font-weight:700">Prueba electiva</td><td>Historia y Ciencias Sociales <em>o</em> Ciencias. Si se rinden ambas, se considera el puntaje que más favorezca al postulante.</td></tr>
+      <tr><td style="color:var(--psi);font-weight:700">Puntaje mínimo</td><td>La Escuela de Psicología PUCV informa que el promedio ponderado de Lectora y Matemática debe superar los 485 puntos.</td></tr>
+      <tr><td style="color:var(--psi);font-weight:700">Ponderación</td><td>NEM 20% · Ranking 20% · CL 25% · M1 25% · Electiva 10%.</td></tr>
+      <tr><td style="color:var(--psi);font-weight:700">Sede</td><td>Valparaíso. La carrera es de la Facultad de Filosofía y Educación (Escuela de Psicología).</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sh">Calendario de verificación</div>
+  <div class="steps">
+    <div class="step"><div class="step-num" style="background:var(--psil);color:var(--psi)">1</div><div><div class="step-title">Durante 2026 · notas de IV° Medio</div><div class="step-desc">NEM y Ranking suman 40% del ponderado y se cierran con el año escolar. Es el único factor que ya no se puede recuperar después de diciembre.</div></div></div>
+    <div class="step"><div class="step-num" style="background:rgba(67,56,202,.08);color:var(--psi)">2</div><div><div class="step-title">Septiembre 2026 · nómina definitiva</div><div class="step-desc">El DEMRE y las universidades publican la oferta y las ponderaciones definitivas del Proceso 2027. Ahí se confirma si las ponderaciones de esta carrera cambian.</div></div></div>
+    <div class="step"><div class="step-num" style="background:rgba(67,56,202,.05);color:var(--psi)">3</div><div><div class="step-title">Enero 2027 · resultados y postulación</div><div class="step-desc">Con los puntajes reales se rehace este simulador y se ordena la lista de postulación por preferencia, no por puntaje de corte.</div></div></div>
+  </div>
+
+  <div class="sh">Fuentes para confirmar</div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>QUÉ NECESITAS</th><th>DÓNDE</th></tr></thead>
+    <tbody>
+      <tr><td>Ponderaciones oficiales por carrera</td><td>pucv.cl → Futuros estudiantes → Ponderaciones y puntajes (archivo descargable)</td></tr>
+      <tr><td>Requisitos y aranceles de la carrera</td><td>psiucv.cl → Admisión y becas</td></tr>
+      <tr><td>Puntajes de corte y último matriculado</td><td>Sección de puntajes de corte del sitio PUCV y publicación oficial DEMRE</td></tr>
+      <tr><td>Simulación oficial de puntaje</td><td>simulapaes.pucv.cl</td></tr>
+      <tr><td>Temarios y calendario PAES</td><td>demre.cl · acceso.mineduc.cl</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="ibox" style="background:var(--ingb);border-color:rgba(239,68,68,.25)">
+    <span class="ibox-icon">⚠️</span>
+    <div><div class="ibox-title" style="color:var(--ing)">Verificación obligatoria</div>
+    <div class="ibox-text">Las ponderaciones cargadas aquí corresponden a la hoja de la carrera y a la oferta publicada para Admisión 2026. Las universidades pueden modificarlas para el Proceso 2027. Ninguna decisión de postulación debería tomarse sin contrastar con la publicación oficial DEMRE de septiembre de 2026.</div></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /layout -->
+
+<nav id="bnav">
+  <div class="bni">
+    <button class="bn active" id="bn-inicio" style="color:var(--psi)" onclick="go('inicio',this)"><span class="bnico">⌂</span><span class="bnlbl">INICIO</span></button>
+    <button class="bn" id="bn-cl" style="color:var(--cl)" onclick="go('cl',this)"><span class="bnico">CL</span><span class="bnlbl">LECTORA</span></button>
+    <button class="bn" id="bn-m1" style="color:var(--m1)" onclick="go('m1',this)"><span class="bnico">M1</span><span class="bnlbl">MAT 1</span></button>
+    <button class="bn" id="bn-historia" style="color:var(--hi)" onclick="go('historia',this)"><span class="bnico">Hi</span><span class="bnlbl">HIST.</span></button>
+    <button class="bn" id="bn-simulador" style="color:var(--psi)" onclick="go('simulador',this)"><span class="bnico">⊙</span><span class="bnlbl">SIMUL.</span></button>
+  </div>
+</nav>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// BANCO DE PREGUNTAS · 20 por prueba
+// ═══════════════════════════════════════════════════════════════
+const BANKS = {
+cl:[
+  {q:'Texto: "La tecnología ha transformado radicalmente la comunicación. Sin embargo, paradójicamente, muchas personas se sienten más solas que nunca."\n\n¿Cuál es la idea principal?',opts:["La tecnología conecta y al mismo tiempo genera soledad","La tecnología es dañina para las personas","Las personas no saben usar la tecnología","La comunicación mejoró en todos sus aspectos"],ans:0,exp:"La paradoja es el eje del fragmento: más conectividad y, a la vez, más soledad. Esa tensión es la idea principal."},
+  {q:'Texto: "El volcán entró en erupción al amanecer. Los habitantes fueron evacuados preventivamente por las autoridades."\n\n¿Por qué fueron evacuados?',opts:["Como medida anticipada, antes de que ocurriera un daño mayor","Porque sus casas ya habían sido destruidas","Porque lo solicitaron voluntariamente","Porque la lava ya había llegado al pueblo"],ans:0,exp:"'Preventivamente' indica una acción anticipada. No es respuesta a un daño ya ocurrido."},
+  {q:'La afirmación "Las estrellas son soles lejanos que brillan con luz propia" corresponde a:',opts:["Un hecho verificable","Una opinión del autor","Una metáfora literaria","Un argumento de autoridad"],ans:0,exp:"Es una afirmación comprobable con evidencia astronómica y no expresa una valoración personal."},
+  {q:"¿Cuál es la diferencia entre un hecho y una opinión?",opts:["El hecho se puede verificar; la opinión expresa un juicio personal","El hecho es subjetivo y la opinión es objetiva","Ambos se verifican de la misma manera","No existe diferencia en textos periodísticos"],ans:0,exp:"El hecho se contrasta con evidencia. La opinión refleja la perspectiva del emisor y no es comprobable universalmente."},
+  {q:'Texto: "Llegó a la ciudad con las manos vacías y el corazón lleno de esperanza."\n\n¿Qué recurso predomina?',opts:["Antítesis","Hipérbole","Anáfora","Onomatopeya"],ans:0,exp:"Se contraponen dos ideas opuestas: carencia material ('manos vacías') y riqueza interior ('corazón lleno'). Eso es antítesis."},
+  {q:"El narrador omnisciente se caracteriza por:",opts:["Conocer los pensamientos y motivaciones de todos los personajes","Narrar solo lo que puede observarse desde fuera","Ser uno de los personajes de la historia","Ignorar el desenlace del relato"],ans:0,exp:"El omnisciente tiene acceso total al interior de los personajes y al conjunto de la historia."},
+  {q:"¿Qué tipo de texto es una ley publicada en el Diario Oficial?",opts:["No literario, de carácter normativo","Literario argumentativo","Lírico","Narrativo ficcional"],ans:0,exp:"Una ley es un texto no literario cuya función es regular conductas, no expresar emociones ni narrar."},
+  {q:'Texto: "La reforma se implementó sin consultar a los afectados, lo que generó descontento y resistencia generalizada."\n\n¿Qué evaluación es coherente con el texto?',opts:["Fue una decisión poco participativa que ignoró a los involucrados","La reforma estuvo bien planificada","El descontento habría ocurrido de todos modos","Los afectados no tenían derecho a opinar"],ans:0,exp:"El texto afirma que no hubo consulta y que eso produjo rechazo. La evaluación coherente se limita a lo que el texto sostiene."},
+  {q:"Identificar la idea principal de un texto corresponde a la habilidad de:",opts:["Interpretar","Localizar","Evaluar","Memorizar"],ans:0,exp:"Requiere relacionar partes del texto para construir su sentido central: eso es Interpretar."},
+  {q:"¿Cuál es el propósito de un texto argumentativo?",opts:["Persuadir al lector de adoptar una posición","Entretener con una historia ficticia","Describir hechos de forma neutral","Explicar un procedimiento paso a paso"],ans:0,exp:"Busca convencer mediante una tesis sostenida con argumentos y evidencia."},
+  {q:'Texto: "Aunque la reforma tiene defensores entusiastas, sus críticos señalan que los cambios son apresurados y carecen de evidencia."\n\nLa oración:',opts:["Presenta dos posiciones contrapuestas","Solo expone la posición favorable","Entrega una conclusión definitiva","Hace un análisis histórico del tema"],ans:0,exp:"Expone simultáneamente a defensores y críticos: muestra el debate sin resolverlo."},
+  {q:"El conflicto en una narración es:",opts:["La tensión o problema que enfrenta el protagonista","El lugar donde ocurre la historia","El momento en que termina el relato","La descripción física de los personajes"],ans:0,exp:"El conflicto es el núcleo dramático: el obstáculo que mueve la acción."},
+  {q:"Inferir, en comprensión lectora, significa:",opts:["Deducir información que el texto no dice explícitamente","Copiar lo que aparece literalmente","Opinar libremente sobre el tema","Resumir el texto con otras palabras"],ans:0,exp:"Inferir es extraer contenido implícito a partir de las pistas que el texto sí entrega."},
+  {q:"Un texto expositivo se caracteriza por:",opts:["Presentar información de forma objetiva y ordenada","Defender una posición personal","Narrar hechos en orden cronológico","Expresar los sentimientos del autor"],ans:0,exp:"Informa y explica. No busca persuadir ni construir una trama."},
+  {q:"Juzgar si el argumento de un texto es sólido corresponde a la habilidad de:",opts:["Evaluar","Localizar","Interpretar","Sintetizar"],ans:0,exp:"Evaluar implica valorar la calidad y pertinencia de los argumentos y la intención del emisor."},
+  {q:"La focalización interna en un relato significa que:",opts:["Los hechos se presentan desde la percepción de un personaje","El narrador lo sabe todo sobre todos","Predomina la descripción del escenario","El texto está compuesto solo de diálogos"],ans:0,exp:"En focalización interna el lector accede al mundo filtrado por la conciencia de un personaje."},
+  {q:'Texto: "Según un estudio de la Universidad de Harvard, el 80% de los líderes efectivos practica la escucha activa."\n\n¿Qué tipo de argumento se emplea?',opts:["Argumento de autoridad","Argumento por ejemplo","Argumento causal","Argumento por analogía"],ans:0,exp:"Se apoya en el prestigio de una institución reconocida para sostener la afirmación."},
+  {q:"El narrador en tercera persona:",opts:["Relata desde fuera de la historia, sin ser parte de ella","Es siempre el protagonista","Solo describe objetos y lugares","Interrumpe constantemente para opinar"],ans:0,exp:"Es un narrador externo al mundo narrado; puede ser omnisciente o limitarse a observar."},
+  {q:"La tesis de un texto argumentativo es:",opts:["La idea central que el autor defiende","El resumen del texto","La conclusión final","Un ejemplo que ilustra una idea"],ans:0,exp:"Es la afirmación principal que los argumentos buscan sostener."},
+  {q:'En el verso "el tiempo es un río que no vuelve atrás" se emplea:',opts:["Una metáfora","Una comparación","Una hipérbole","Una personificación"],ans:0,exp:"Se identifica el tiempo con un río de manera directa, sin nexo comparativo: eso es metáfora."},
+],
+m1:[
+  {q:"Si el 30% de un número es 90, ¿cuánto es el 50% de ese número?",opts:["150","130","120","160"],ans:0,exp:"El número es 90 ÷ 0,30 = 300. Su 50% es 150."},
+  {q:"¿Cuál es el resultado de simplificar (x² − 9)/(x − 3), con x ≠ 3?",opts:["x + 3","x − 3","x² + 3","x + 9"],ans:0,exp:"x² − 9 = (x − 3)(x + 3). Al dividir por (x − 3) queda x + 3."},
+  {q:"Una función lineal pasa por (0, 2) y (3, 8). ¿Cuál es su pendiente?",opts:["2","3","6","4"],ans:0,exp:"m = (8 − 2)/(3 − 0) = 2. La función es f(x) = 2x + 2."},
+  {q:"En un triángulo rectángulo los catetos miden 6 y 8 cm. ¿Cuánto mide la hipotenusa?",opts:["10 cm","12 cm","14 cm","9 cm"],ans:0,exp:"Pitágoras: h² = 36 + 64 = 100, por lo tanto h = 10 cm."},
+  {q:"La probabilidad de extraer una carta roja de una baraja inglesa de 52 cartas es:",opts:["1/2","1/4","1/13","3/4"],ans:0,exp:"Hay 26 cartas rojas (13 corazones y 13 diamantes): 26/52 = 1/2."},
+  {q:"¿Cuál es el valor de 2⁻³ · 2⁵?",opts:["4","8","16","2"],ans:0,exp:"Misma base: se suman los exponentes. 2^(−3+5) = 2² = 4."},
+  {q:"Si y es directamente proporcional a x, e y = 12 cuando x = 4, ¿cuánto vale y si x = 7?",opts:["21","18","24","28"],ans:0,exp:"k = 12/4 = 3, entonces y = 3 · 7 = 21."},
+  {q:"¿Cuál es el vértice de la parábola f(x) = x² − 4x + 3?",opts:["(2, −1)","(2, 1)","(−2, −1)","(4, 3)"],ans:0,exp:"x del vértice = 4/2 = 2. f(2) = 4 − 8 + 3 = −1."},
+  {q:"En el conjunto 3, 5, 5, 7, 9, 11, 13, ¿cuál es la mediana?",opts:["7","5","9","8"],ans:0,exp:"Con 7 datos ordenados, la mediana es el cuarto valor: 7."},
+  {q:"Un cilindro tiene radio 3 cm y altura 5 cm. Su volumen es:",opts:["45π cm³","30π cm³","15π cm³","90π cm³"],ans:0,exp:"V = π·r²·h = π·9·5 = 45π cm³."},
+  {q:"¿Cuántos números enteros no negativos satisfacen 2x − 3 < 7?",opts:["5: {0,1,2,3,4}","4 valores","6 valores","Infinitos"],ans:0,exp:"2x < 10, entonces x < 5. Los enteros ≥ 0 menores que 5 son cinco."},
+  {q:"La raíz cuadrada de 0,0625 es:",opts:["0,25","0,025","2,5","0,125"],ans:0,exp:"0,25² = 0,0625, por lo tanto √0,0625 = 0,25."},
+  {q:"¿Cuál es el factor común de 12x²y − 8xy²?",opts:["4xy","4x","8xy","2xy"],ans:0,exp:"MCD(12,8) = 4 y la mínima potencia de cada letra es x¹y¹. Queda 4xy(3x − 2y)."},
+  {q:"Un cuadrado tiene perímetro 32 cm. ¿Cuánto mide su diagonal?",opts:["8√2 cm","8 cm","16 cm","4√2 cm"],ans:0,exp:"Lado = 8 cm. La diagonal de un cuadrado es lado·√2 = 8√2 cm."},
+  {q:"El producto notable (a + b)(a − b) equivale a:",opts:["a² − b²","a² + b²","a² − 2ab + b²","a² + 2ab + b²"],ans:0,exp:"Suma por diferencia siempre da la diferencia de cuadrados."},
+  {q:"En el sistema { x + y = 10 ; x − y = 4 }, ¿cuánto vale x?",opts:["7","3","5","6"],ans:0,exp:"Sumando ambas ecuaciones: 2x = 14, entonces x = 7 e y = 3."},
+  {q:"Si f(x) = 3x − 1, ¿cuánto vale f(f(2))?",opts:["14","5","11","8"],ans:0,exp:"f(2) = 5 y f(5) = 3·5 − 1 = 14."},
+  {q:"Un precio sube de $800 a $1.000. ¿Cuál es la variación porcentual?",opts:["25%","20%","30%","12,5%"],ans:0,exp:"(1000 − 800)/800 · 100 = 25%."},
+  {q:"El primer cuartil Q1 corresponde al:",opts:["Percentil 25","Percentil 50","Percentil 75","Percentil 10"],ans:0,exp:"Q1 = percentil 25, Q2 = mediana (percentil 50) y Q3 = percentil 75."},
+  {q:"¿Cuál es la probabilidad de obtener suma 7 al lanzar dos dados?",opts:["1/6","5/36","7/36","1/12"],ans:0,exp:"Los casos favorables son 6 de 36 posibles: 6/36 = 1/6."},
+],
+hi:[
+  {q:"Las revoluciones liberales del siglo XIX difundieron principalmente la idea de que:",opts:["La soberanía reside en la nación y el poder debe estar limitado por una constitución","El poder del monarca proviene directamente de Dios","La sociedad debe organizarse en estamentos hereditarios","El Estado debe controlar toda la producción económica"],ans:0,exp:"Soberanía nacional, separación de poderes y constitución escrita son el núcleo del liberalismo político decimonónico."},
+  {q:"Un elemento definitorio del Estado-nación moderno es:",opts:["Un territorio delimitado con un ordenamiento jurídico y una identidad común","La ausencia de fronteras definidas","El gobierno de una asamblea religiosa","La organización en ciudades-Estado independientes"],ans:0,exp:"El Estado-nación combina territorio, población, soberanía y un orden jurídico único, junto a una identidad nacional construida."},
+  {q:"La Constitución chilena de 1833 se caracterizó por:",opts:["Un presidencialismo fuerte con sufragio censitario","La instauración del sufragio universal","Un régimen parlamentario pleno","La separación total entre Iglesia y Estado"],ans:0,exp:"Concentró atribuciones en el Presidente, restringió el voto por renta y mantuvo el catolicismo como religión del Estado."},
+  {q:"La principal consecuencia económica de la Guerra del Pacífico para Chile fue:",opts:["La incorporación de los territorios salitreros y el auge fiscal del salitre","El fin de la exportación de minerales","La pérdida del acceso al Pacífico","La adopción inmediata del modelo industrial"],ans:0,exp:"Tarapacá y Antofagasta convirtieron al salitre en la principal fuente de ingresos fiscales durante décadas."},
+  {q:"La llamada 'cuestión social' de fines del siglo XIX y comienzos del XX se refiere a:",opts:["Las precarias condiciones de vida, trabajo y vivienda de los sectores populares urbanos","El debate sobre la separación de la Iglesia y el Estado","La disputa limítrofe con Argentina","La expansión del sufragio femenino"],ans:0,exp:"Surge con la migración campo-ciudad y la industrialización: hacinamiento, insalubridad, jornadas extensas y ausencia de protección laboral."},
+  {q:"Un rasgo común de los regímenes totalitarios del período de entreguerras fue:",opts:["Partido único, culto al líder y control estatal de la información","La alternancia periódica en el poder","La autonomía del poder judicial","El respeto irrestricto a las libertades civiles"],ans:0,exp:"Fascismo, nazismo y estalinismo comparten partido único, propaganda estatal, represión de la oposición y liderazgo carismático."},
+  {q:"La crisis económica de 1929 afectó a Chile porque:",opts:["Se desplomó la demanda externa de sus exportaciones, sobre todo del salitre","Chile no participaba del comercio internacional","Aumentó fuertemente el precio de las materias primas","Se cerró el Canal de Panamá"],ans:0,exp:"Chile fue de los países más golpeados: cayeron las exportaciones y los ingresos fiscales, lo que impulsó luego el modelo de industrialización sustitutiva y la creación de la CORFO en 1939."},
+  {q:"La Guerra Fría se caracterizó por:",opts:["Un enfrentamiento bipolar ideológico sin guerra directa entre las dos superpotencias","Una guerra abierta y continua entre EE.UU. y la URSS","La desaparición de los bloques militares","El fin de las intervenciones en terceros países"],ans:0,exp:"El conflicto se expresó en carrera armamentista, competencia ideológica y guerras periféricas, pero sin choque militar directo entre ambas potencias."},
+  {q:"La Reforma Agraria aplicada en Chile entre 1962 y 1973 consistió principalmente en:",opts:["La expropiación y redistribución de tierras para modificar la estructura de la propiedad rural","La privatización de todas las tierras fiscales","La entrega de tierras a inversionistas extranjeros","El traslado de la población rural a las ciudades"],ans:0,exp:"Buscó terminar con el latifundio y modernizar la agricultura; se profundizó bajo los gobiernos de Frei Montalva y Allende."},
+  {q:"El plebiscito del 5 de octubre de 1988 en Chile tuvo como resultado:",opts:["El triunfo de la opción No, que abrió paso a elecciones presidenciales en 1989","La continuidad del régimen militar hasta 1997","La aprobación de una nueva Constitución","La anulación de la Constitución de 1980"],ans:0,exp:"El No obtuvo la mayoría, lo que llevó a elecciones en diciembre de 1989 y al cambio de gobierno en marzo de 1990."},
+  {q:"Al analizar una fuente histórica, un documento escrito por un testigo de los hechos se clasifica como:",opts:["Fuente primaria","Fuente secundaria","Fuente historiográfica","Fuente terciaria"],ans:0,exp:"Las fuentes primarias son producidas en el momento del hecho o por sus protagonistas. Las secundarias los interpretan posteriormente."},
+  {q:"El Estado de Derecho implica que:",opts:["Gobernantes y gobernados están sometidos por igual a la ley","El gobernante puede modificar la ley a voluntad","Solo los ciudadanos deben obedecer la ley","Las decisiones judiciales dependen del Ejecutivo"],ans:0,exp:"Supone imperio de la ley, separación de poderes, garantía de derechos y responsabilidad de la autoridad."},
+  {q:"En Chile, el órgano encargado del control de constitucionalidad de las leyes es:",opts:["El Tribunal Constitucional","La Contraloría General de la República","El Senado","La Corte Suprema"],ans:0,exp:"El Tribunal Constitucional resuelve las cuestiones de constitucionalidad de proyectos de ley y de preceptos legales vigentes."},
+  {q:"El Congreso Nacional de Chile está compuesto por:",opts:["La Cámara de Diputados y el Senado","Solo la Cámara de Diputados","Una asamblea única de representantes regionales","El Senado y el Consejo de Estado"],ans:0,exp:"Chile tiene un poder legislativo bicameral: Cámara de Diputadas y Diputados, y Senado."},
+  {q:"La Declaración Universal de Derechos Humanos (1948) fue adoptada en el marco de:",opts:["La Organización de las Naciones Unidas","La Sociedad de las Naciones","La Organización de Estados Americanos","El Tratado de Versalles"],ans:0,exp:"Fue proclamada por la Asamblea General de la ONU tras la Segunda Guerra Mundial."},
+  {q:"Si aumenta la demanda de un bien y la oferta se mantiene constante, lo esperable es que:",opts:["El precio de equilibrio suba","El precio de equilibrio baje","El precio se mantenga igual","Desaparezca el mercado de ese bien"],ans:0,exp:"Con más compradores por la misma cantidad ofrecida, la competencia por el bien empuja el precio hacia arriba."},
+  {q:"El objetivo principal del Banco Central de Chile es:",opts:["Velar por la estabilidad de la moneda y el normal funcionamiento de los pagos","Fijar el salario mínimo","Recaudar los impuestos del país","Administrar el presupuesto de los ministerios"],ans:0,exp:"Es un organismo autónomo cuya función central es controlar la inflación y resguardar el funcionamiento del sistema de pagos."},
+  {q:"El IVA es un impuesto:",opts:["Indirecto, que grava el consumo y afecta proporcionalmente más a los ingresos bajos","Directo, que grava la renta de las personas","Progresivo según el nivel de ingreso","Aplicado solo a las empresas exportadoras"],ans:0,exp:"Al aplicarse por igual sobre el consumo, representa una fracción mayor del ingreso de los hogares más pobres: por eso se considera regresivo."},
+  {q:"El IPC (Índice de Precios al Consumidor) se utiliza para medir:",opts:["La variación del costo de una canasta de bienes y servicios, es decir, la inflación","El crecimiento del producto interno bruto","La tasa de desempleo","El nivel de endeudamiento externo"],ans:0,exp:"Compara el precio de una canasta representativa en el tiempo. Su variación es la medida habitual de inflación."},
+  {q:"El derecho a negociación colectiva y sindicalización en Chile:",opts:["Está reconocido en la legislación laboral y en la Constitución","Está prohibido en el sector privado","Solo existe para funcionarios públicos","Depende exclusivamente de cada empleador"],ans:0,exp:"La libertad sindical y la negociación colectiva son derechos reconocidos constitucional y legalmente, regulados por el Código del Trabajo."},
+],
+ci:[
+  {q:"Un automóvil parte del reposo y alcanza 20 m/s en 4 s con aceleración constante. Su aceleración es:",opts:["5 m/s²","80 m/s²","0,2 m/s²","10 m/s²"],ans:0,exp:"a = Δv/Δt = 20/4 = 5 m/s²."},
+  {q:"Un cuerpo de 10 kg sobre una superficie sin roce recibe una fuerza de 30 N. Su aceleración es:",opts:["3 m/s²","0,3 m/s²","300 m/s²","30 m/s²"],ans:0,exp:"Segunda ley de Newton: a = F/m = 30/10 = 3 m/s²."},
+  {q:"La neurona transmite el impulso nervioso a otra célula a través de:",opts:["La sinapsis, mediante neurotransmisores","La membrana nuclear","El aparato de Golgi","La pared celular"],ans:0,exp:"En la sinapsis química, el axón libera neurotransmisores que se unen a receptores de la célula siguiente."},
+  {q:"En un circuito en serie con R₁ = 10 Ω y R₂ = 20 Ω conectado a 15 V, la corriente es:",opts:["0,5 A","1,5 A","5 A","0,75 A"],ans:0,exp:"En serie las resistencias se suman: 30 Ω. I = V/R = 15/30 = 0,5 A."},
+  {q:"Una onda tiene frecuencia 200 Hz y velocidad 340 m/s. Su longitud de onda es:",opts:["1,7 m","0,59 m","68.000 m","1,4 m"],ans:0,exp:"λ = v/f = 340/200 = 1,7 m."},
+  {q:"El efecto Doppler describe:",opts:["El cambio aparente de frecuencia cuando fuente y observador se mueven entre sí","La reflexión de las ondas en una superficie","La difracción de la luz","La absorción del sonido por el aire"],ans:0,exp:"El movimiento relativo comprime o estira las ondas percibidas, alterando la frecuencia que registra el observador."},
+  {q:"La potencia disipada en una resistencia de 50 Ω por la que circulan 2 A es:",opts:["200 W","100 W","25 W","400 W"],ans:0,exp:"P = I²·R = 4 · 50 = 200 W."},
+  {q:"Un cuerpo cae libremente desde el reposo. A los 3 s, con g = 10 m/s², su rapidez es:",opts:["30 m/s","45 m/s","10 m/s","15 m/s"],ans:0,exp:"v = g·t = 30 m/s. En caída libre ideal la masa no influye."},
+  {q:"En el espectro electromagnético, la radiación de mayor energía es:",opts:["Los rayos gamma","Los rayos X","La luz ultravioleta","La luz visible"],ans:0,exp:"La energía es proporcional a la frecuencia (E = h·f) y los rayos gamma tienen la frecuencia más alta."},
+  {q:"La principal evidencia de Wegener para la deriva continental fue:",opts:["El encaje de los continentes y fósiles idénticos a ambos lados del Atlántico","El aumento de la temperatura global","La dirección de las corrientes marinas","La actividad volcánica de Hawái"],ans:0,exp:"Sumó evidencia geográfica, paleontológica y geológica coincidente entre continentes hoy separados."},
+  {q:"Según la ley de Ohm, si se duplica la resistencia manteniendo el voltaje, la corriente:",opts:["Se reduce a la mitad","Se duplica","No cambia","Se cuadruplica"],ans:0,exp:"I = V/R: la corriente es inversamente proporcional a la resistencia."},
+  {q:"La unidad funcional y estructural de todos los seres vivos es:",opts:["La célula","La molécula","El tejido","El órgano"],ans:0,exp:"La teoría celular establece que todo ser vivo está formado por células y que toda célula proviene de otra."},
+  {q:"El ADN se encuentra organizado en cromosomas dentro de:",opts:["El núcleo, en células eucariontes","El citoplasma de todas las células","La mitocondria exclusivamente","El retículo endoplasmático"],ans:0,exp:"En eucariontes el material genético está confinado al núcleo (con una fracción menor en mitocondrias y cloroplastos)."},
+  {q:"Según la tercera ley de Newton, al empujar una pared:",opts:["La pared ejerce sobre ti una fuerza igual y de sentido contrario","La pared no ejerce fuerza alguna","La pared ejerce una fuerza menor","La pared ejerce una fuerza mayor"],ans:0,exp:"Acción y reacción son fuerzas de igual magnitud, sentido opuesto y aplicadas a cuerpos distintos."},
+  {q:"En un experimento, la variable que el investigador modifica deliberadamente se llama:",opts:["Variable independiente","Variable dependiente","Variable controlada","Grupo control"],ans:0,exp:"La independiente se manipula; la dependiente es la que se mide como respuesta."},
+  {q:"En un circuito en paralelo con R₁ = 6 Ω y R₂ = 12 Ω, la resistencia equivalente es:",opts:["4 Ω","18 Ω","9 Ω","2 Ω"],ans:0,exp:"1/Req = 1/6 + 1/12 = 3/12, entonces Req = 4 Ω."},
+  {q:"La ley de reflexión establece que el ángulo de incidencia:",opts:["Es igual al ángulo de reflexión","Es mayor que el de reflexión","Es menor que el de reflexión","No guarda relación con el de reflexión"],ans:0,exp:"Ambos ángulos se miden respecto de la normal y son iguales."},
+  {q:"El trabajo realizado por una fuerza de 20 N que desplaza un cuerpo 5 m en la misma dirección es:",opts:["100 J","25 J","4 J","20 J"],ans:0,exp:"W = F·d·cos(0°) = 20 · 5 = 100 J."},
+  {q:"La cordillera de los Andes se origina por:",opts:["La subducción de la placa de Nazca bajo la placa Sudamericana","La separación de dos placas oceánicas","El desplazamiento lateral de dos placas","La erosión de antiguas mesetas"],ans:0,exp:"La convergencia con subducción deforma y levanta el borde continental, formando la cordillera."},
+  {q:"La energía potencial gravitatoria de un cuerpo de 5 kg a 10 m de altura (g = 10 m/s²) es:",opts:["500 J","50 J","5.000 J","100 J"],ans:0,exp:"Ep = m·g·h = 5 · 10 · 10 = 500 J."},
+]
+};
+
+const LETTERS = ['A','B','C','D'];
+const NAMES = {cl:'Competencia Lectora',m1:'Matemática 1',hi:'Historia y Cs. Sociales',ci:'Ciencias'};
+const COLORS = {cl:'var(--cl)',m1:'var(--m1)',hi:'var(--hi)',ci:'var(--ci)'};
+const sessions = {};
+
+function newSession(mode){return {mode,cur:0,answers:[],correct:0,timer:null,elapsed:0};}
+
+function renderEntry(id){
+  const bank = BANKS[id], c = COLORS[id];
+  document.getElementById('qshell-'+id).innerHTML = `
+    <div class="quiz-shell">
+      <div class="q-entry">
+        <div class="q-entry-title" style="color:${c}">${NAMES[id]}</div>
+        <div class="q-entry-sub">Las mismas ${bank.length} preguntas, cuatro formas de trabajarlas. Elige una para empezar.</div>
+        <div class="q-entry-modes">
+          <div class="q-mode-card" id="mode-ad-${id}" onclick="selectMode('${id}','ad')">
+            <div class="q-mode-icon">✏️</div><div class="q-mode-name">Quiz A-D</div>
+            <div class="q-mode-desc">Feedback y explicación inmediata después de cada respuesta.</div>
+          </div>
+          <div class="q-mode-card" id="mode-ensayo-${id}" onclick="selectMode('${id}','ensayo')">
+            <div class="q-mode-icon">🏆</div><div class="q-mode-name">Ensayo</div>
+            <div class="q-mode-desc">Sin feedback hasta el final, como en la prueba real.</div>
+          </div>
+          <div class="q-mode-card" id="mode-flash-${id}" onclick="selectMode('${id}','flash')">
+            <div class="q-mode-icon">🃏</div><div class="q-mode-name">Flashcards</div>
+            <div class="q-mode-desc">Piensa la respuesta, gira la tarjeta y marca si la sabías.</div>
+          </div>
+          <div class="q-mode-card" id="mode-crono-${id}" onclick="selectMode('${id}','crono')">
+            <div class="q-mode-icon">⏱️</div><div class="q-mode-name">Cronometrado</div>
+            <div class="q-mode-desc">Quiz con reloj visible para entrenar velocidad.</div>
+          </div>
+        </div>
+        <div class="q-entry-meta">
+          <div class="qem"><div class="qem-val" style="color:${c}">${bank.length}</div><div class="qem-lbl">PREGUNTAS</div></div>
+          <div class="qem"><div class="qem-val" style="color:var(--m2)">4</div><div class="qem-lbl">MODOS</div></div>
+          <div class="qem"><div class="qem-val" style="color:var(--ci)">A–D</div><div class="qem-lbl">ALTERNATIVAS</div></div>
+        </div>
+        <button class="btn btn-primary" id="start-btn-${id}" onclick="startQuiz('${id}')" style="opacity:.4;pointer-events:none">Elige un modo para comenzar →</button>
+      </div>
+    </div>`;
+}
+
+function selectMode(id, mode){
+  sessions[id] = newSession(mode);
+  document.querySelectorAll('#qshell-'+id+' .q-mode-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById(`mode-${mode}-${id}`).classList.add('selected');
+  const btn = document.getElementById('start-btn-'+id);
+  btn.style.opacity = '1'; btn.style.pointerEvents = 'auto';
+  btn.textContent = 'Comenzar →';
+}
+
+function startQuiz(id){
+  const s = sessions[id];
+  if (!s || !s.mode) return;
+  sessions[id] = newSession(s.mode);
+  renderQuizScreen(id);
+}
+
+function renderQuizScreen(id){
+  const s = sessions[id], bank = BANKS[id], total = bank.length;
+  const modeName = {ad:'Quiz A-D',ensayo:'Ensayo',flash:'Flashcards',crono:'Cronometrado'}[s.mode];
+  const modeColor = {ad:'var(--m2)',ensayo:'var(--ci)',flash:'var(--m1)',crono:'var(--hi)'}[s.mode];
+  const fill = (s.cur / total * 100).toFixed(1);
+  const isEnsayo = s.mode === 'ensayo';
+
+  const dotsHtml = bank.map((_, i) => {
+    let cls = 'q-dot';
+    if (i === s.cur) cls += ' current';
+    else if (s.answers[i] !== undefined) cls += isEnsayo ? ' answered' : (s.answers[i] === bank[i].ans ? ' correct' : ' wrong');
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  const timerHtml = s.mode === 'crono' ? `<span class="q-header-info" id="timer-${id}" style="color:var(--hi)">⏱ ${s.elapsed}s</span>` : '';
+  const scoreHtml = isEnsayo ? '' : `<span class="q-score-live" style="color:var(--ci)">${s.correct}✓</span>`;
+
+  document.getElementById('qshell-'+id).innerHTML = `
+    <div class="quiz-shell">
+      <div class="q-header">
+        <div class="q-header-left">
+          <span class="q-mode-badge" style="background:${modeColor}22;border-color:${modeColor}55;color:${modeColor}">${modeName}</span>
+          <span class="q-header-info">${s.cur+1}/${total}</span>
+        </div>
+        <div class="q-track"><div class="q-fill" style="width:${fill}%"></div></div>
+        ${scoreHtml}${timerHtml}
+      </div>
+      <div class="q-progress-bar-wrap"><div class="q-dots">${dotsHtml}</div></div>
+      <div class="q-body" id="qbody-${id}"></div>
+    </div>`;
+
+  renderQuestion(id);
+  if (s.mode === 'crono') startTimer(id);
+}
+
+function startTimer(id){
+  const s = sessions[id];
+  if (s.timer) clearInterval(s.timer);
+  s.timer = setInterval(() => {
+    s.elapsed++;
+    const el = document.getElementById('timer-'+id);
+    if (el) el.textContent = `⏱ ${s.elapsed}s`;
+  }, 1000);
+}
+
+function renderQuestion(id){
+  const s = sessions[id], bank = BANKS[id], q = bank[s.cur];
+  const body = document.getElementById('qbody-'+id);
+  if (!body) return;
+
+  if (s.mode === 'flash'){
+    body.innerHTML = `
+      <div class="flashcard-wrap" onclick="flipCard('${id}')">
+        <div class="fc-static">
+          <div id="fc-front-${id}" style="text-align:center;padding:20px">
+            <div class="fc-tag">TARJETA ${s.cur+1} DE ${bank.length}</div>
+            <div class="fc-q">${q.q}</div>
+            <div class="fc-hint">Toca la tarjeta para ver la respuesta</div>
+          </div>
+          <div id="fc-back-${id}" style="display:none;text-align:center;padding:20px">
+            <div class="fc-tag">RESPUESTA</div>
+            <div class="fc-answer" style="color:var(--ci)">${LETTERS[q.ans]}) ${q.opts[q.ans]}</div>
+            <div class="fc-exp">${q.exp}</div>
+            <div class="fc-actions">
+              <button class="fc-btn fc-btn-ok" onclick="event.stopPropagation();flashAnswer('${id}',true)">✓ La sabía</button>
+              <button class="fc-btn fc-btn-err" onclick="event.stopPropagation();flashAnswer('${id}',false)">✗ No la sabía</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const isEnsayo = s.mode === 'ensayo';
+  const isAnswered = s.answers[s.cur] !== undefined;
+  const chosen = s.answers[s.cur];
+
+  const optsHtml = q.opts.map((opt, j) => {
+    let cls = 'q-opt';
+    if (isAnswered){
+      if (isEnsayo){ if (j === chosen) cls += ' marked'; }
+      else {
+        if (j === q.ans && chosen === j) cls = 'q-opt correct';
+        else if (j === chosen) cls = 'q-opt wrong';
+        else if (j === q.ans) cls = 'q-opt reveal';
+      }
+    }
+    return `<button class="${cls}" onclick="answerQ('${id}',${j})" ${isAnswered?'disabled':''}><span class="q-opt-letter">${LETTERS[j]}</span><span class="q-opt-text">${opt}</span></button>`;
+  }).join('');
+
+  let feedbackHtml = '';
+  if (isAnswered && !isEnsayo){
+    const ok = chosen === q.ans;
+    feedbackHtml = `<div class="q-feedback ${ok?'ok':'err'} show">${ok?'✅ <strong>Correcto.</strong>':'❌ <strong>Incorrecto.</strong>'} ${q.exp}</div>`;
+  }
+
+  let nextHtml = '';
+  if (isAnswered){
+    const isLast = s.cur === bank.length - 1;
+    const label = isLast ? 'Ver resultados →' : 'Siguiente →';
+    const fn = isLast ? `showResults('${id}')` : `nextQ('${id}')`;
+    const hint = isEnsayo ? 'Respuesta registrada' : `${s.correct} correctas hasta ahora`;
+    nextHtml = `<div class="q-next show"><span class="q-next-hint">${hint}</span><button class="btn btn-primary btn-sm" onclick="${fn}">${label}</button></div>`;
+  }
+
+  body.innerHTML = `
+    <div class="q-card-num">PREGUNTA ${s.cur+1} DE ${bank.length}</div>
+    <div class="q-card-q">${q.q}</div>
+    <div class="q-opts">${optsHtml}</div>
+    ${feedbackHtml}${nextHtml}`;
+}
+
+function flipCard(id){
+  const front = document.getElementById('fc-front-'+id), back = document.getElementById('fc-back-'+id);
+  if (!front || !back) return;
+  const showingBack = front.style.display === 'none';
+  front.style.display = showingBack ? '' : 'none';
+  back.style.display = showingBack ? 'none' : '';
+}
+
+function flashAnswer(id, knew){
+  const s = sessions[id], bank = BANKS[id];
+  s.answers[s.cur] = knew ? bank[s.cur].ans : (bank[s.cur].ans === 0 ? 1 : 0);
+  if (knew) s.correct++;
+  if (s.cur === bank.length - 1) showResults(id);
+  else { s.cur++; renderQuizScreen(id); }
+}
+
+function answerQ(id, optIdx){
+  const s = sessions[id], bank = BANKS[id];
+  if (s.answers[s.cur] !== undefined) return;
+  s.answers[s.cur] = optIdx;
+  if (optIdx === bank[s.cur].ans) s.correct++;
+  renderQuizScreen(id);
+}
+
+function nextQ(id){
+  sessions[id].cur++;
+  renderQuizScreen(id);
+}
+
+function showResults(id){
+  const s = sessions[id], bank = BANKS[id], total = bank.length;
+  if (s.timer){ clearInterval(s.timer); s.timer = null; }
+  const pct = Math.round(s.correct / total * 100);
+  let color, msg;
+  if (pct >= 80){ color='var(--ci)'; msg='Dominio sólido de estos contenidos'; }
+  else if (pct >= 60){ color='var(--hi)'; msg='Buen resultado: refuerza los temas donde fallaste'; }
+  else if (pct >= 40){ color='var(--m1)'; msg='Nivel base: conviene volver al temario antes de repetir'; }
+  else { color='var(--ing)'; msg='Punto de partida: revisa el temario y vuelve a intentarlo'; }
+  const timeStr = s.elapsed ? ` · ${s.elapsed}s` : '';
+
+  const reviewHtml = bank.map((q, i) => {
+    const chosen = s.answers[i];
+    const ok = chosen === q.ans;
+    const optsHtml = q.opts.map((opt, j) => {
+      let cls = 'ri-opt';
+      if (j === q.ans && chosen === j) cls += ' ok';
+      else if (j === chosen) cls += ' err';
+      else if (j === q.ans) cls += ' ans';
+      return `<div class="${cls}"><span class="ri-opt-l">${LETTERS[j]}</span>${opt}</div>`;
+    }).join('');
+    return `<div class="review-item ${ok?'ok-item':'err-item'}">
+      <div class="ri-header">
+        <div class="ri-icon" style="background:${ok?'rgba(16,185,129,.15)':'rgba(239,68,68,.15)'};color:${ok?'var(--ci)':'var(--ing)'}">${ok?'✓':'✗'}</div>
+        <span style="font-size:12px;font-weight:700;color:${ok?'var(--ci)':'var(--ing)'}">${ok?'Correcta':'Incorrecta'}</span>
+        <span class="ri-num">P${i+1}</span>
+      </div>
+      <div class="ri-q">${q.q}</div>
+      <div class="ri-opts">${optsHtml}</div>
+      <div class="ri-exp">${q.exp}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('qshell-'+id).innerHTML = `
+    <div class="quiz-shell">
+      <div class="q-results">
+        <div class="result-hero">
+          <div class="result-orb" style="background:${color}"></div>
+          <div class="result-label">RESULTADO${timeStr}</div>
+          <div class="result-score" style="color:${color}">${s.correct}/${total}</div>
+          <div class="result-msg">${msg}</div>
+          <div class="result-stats">
+            <div class="rst"><div class="rst-val" style="color:${color}">${pct}%</div><div class="rst-lbl">ACIERTOS</div></div>
+            <div class="rst"><div class="rst-val" style="color:var(--ci)">${s.correct}</div><div class="rst-lbl">CORRECTAS</div></div>
+            <div class="rst"><div class="rst-val" style="color:var(--ing)">${total-s.correct}</div><div class="rst-lbl">INCORRECTAS</div></div>
+            ${s.elapsed?`<div class="rst"><div class="rst-val" style="color:var(--hi)">${s.elapsed}s</div><div class="rst-lbl">TIEMPO</div></div>`:''}
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-primary" onclick="startQuiz('${id}')">↺ Repetir</button>
+            <button class="btn btn-ghost" onclick="renderEntry('${id}')">← Cambiar modo</button>
+          </div>
+        </div>
+        <div class="sh" style="margin-top:24px">Revisión pregunta por pregunta</div>
+        ${reviewHtml}
+      </div>
+    </div>`;
+  document.getElementById('content').scrollTop = 0;
+}
+
+// ═══ NAVEGACIÓN ═══
+function go(id, el){
+  document.querySelectorAll('.tp').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sbb,.bn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const sb = document.getElementById('sb-'+id); if (sb) sb.classList.add('active');
+  const bn = document.getElementById('bn-'+id); if (bn) bn.classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('content').scrollTop = 0;
+}
+
+const SUBTAB_MAP = {cl:'cl',m1:'m1',hi:'historia',ci:'ciencias'};
+function showSub(prefix, id, btn){
+  const tab = document.getElementById('tab-'+SUBTAB_MAP[prefix]);
+  tab.querySelectorAll('.subtab').forEach(s => s.classList.remove('active'));
+  tab.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.getElementById(`st-${prefix}-${id}`).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'practica'){
+    const shell = document.getElementById('qshell-'+prefix);
+    if (shell && !shell.innerHTML.trim()) renderEntry(prefix);
+  }
+}
+
+// ═══ SIMULADOR ═══
+const W = {nem:.20, rank:.20, cl:.25, m1:.25, el:.10};
+function calcPond(){
+  const raw = i => parseFloat(document.getElementById(i).value) || 0;
+  const clamp = v => Math.min(1000, Math.max(100, v));
+  const nem = clamp(raw('s-nem')), rank = clamp(raw('s-rank'));
+  const cl = clamp(raw('s-cl')), m1 = clamp(raw('s-m1'));
+  const hiRaw = raw('s-hi'), ciRaw = raw('s-ci');
+  const hi = hiRaw >= 100 ? hiRaw : 0, ci = ciRaw >= 100 ? ciRaw : 0;
+  const el = Math.max(hi, ci);
+  const usaCi = ci > hi && ci > 0;
+  const meta = clamp(raw('s-meta'));
+
+  document.getElementById('pct-hi').textContent = (!usaCi && hi > 0) ? '10% ✓' : '10%';
+  document.getElementById('pct-ci').textContent = usaCi ? '10% ✓' : '—';
+
+  const bk = {
+    nem: nem*W.nem, rank: rank*W.rank, cl: cl*W.cl, m1: m1*W.m1, el: el*W.el
+  };
+  const total = bk.nem + bk.rank + bk.cl + bk.m1 + bk.el;
+
+  document.getElementById('sim-total').textContent = total.toFixed(1);
+  document.getElementById('bk-nem').textContent = Math.round(bk.nem);
+  document.getElementById('bk-rank').textContent = Math.round(bk.rank);
+  document.getElementById('bk-cl').textContent = Math.round(bk.cl);
+  document.getElementById('bk-m1').textContent = Math.round(bk.m1);
+  document.getElementById('bk-el').textContent = Math.round(bk.el);
+  document.getElementById('bk-el-l').textContent = usaCi ? 'CIENCIAS 10%' : 'HISTORIA 10%';
+
+  const pct = v => Math.round(((Math.max(v,100)-100)/900)*100) + '%';
+  document.getElementById('bar-nem').style.width = pct(nem);
+  document.getElementById('bar-rank').style.width = pct(rank);
+  document.getElementById('bar-cl').style.width = pct(cl);
+  document.getElementById('bar-m1').style.width = pct(m1);
+  document.getElementById('bar-hi').style.width = pct(hi || 100);
+  document.getElementById('bar-ci').style.width = pct(ci || 100);
+  document.getElementById('bar-meta').style.width = pct(meta);
+
+  const sc = document.getElementById('sim-total'), msg = document.getElementById('sim-msg'), orb = document.getElementById('sim-orb');
+  const gap = meta - total;
+  let color;
+  if (gap <= 0){ color='var(--ci)'; msg.textContent='Por sobre la meta cargada. Mantén el nivel y ajusta la meta con el corte real.'; }
+  else if (gap <= 25){ color='var(--hi)'; msg.textContent='A distancia de alcance: faltan menos de 25 puntos ponderados.'; }
+  else if (gap <= 60){ color='var(--m1)'; msg.textContent='Brecha moderada: se cierra subiendo la prueba más débil.'; }
+  else { color='var(--ing)'; msg.textContent='Brecha amplia: concentra el estudio donde más pondera.'; }
+  sc.style.color = color; orb.style.background = color;
+
+  const gapEl = document.getElementById('gap-val');
+  gapEl.textContent = gap <= 0 ? '+' + Math.abs(gap).toFixed(1) : '−' + gap.toFixed(1);
+  gapEl.style.color = gap <= 0 ? 'var(--ci)' : color;
+  document.getElementById('gap-hint').textContent = gap <= 0
+    ? 'El ponderado supera la meta cargada en el simulador.'
+    : 'Puntos ponderados que faltan para llegar a la meta.';
+
+  const needEl = document.getElementById('need-m1');
+  const sinM1 = total - bk.m1;
+  const req = (meta - sinM1) / W.m1;
+  if (gap <= 0){ needEl.textContent = 'OK'; needEl.style.color = 'var(--ci)'; }
+  else if (req > 1000){ needEl.textContent = '>1000'; needEl.style.color = 'var(--ing)'; }
+  else { needEl.textContent = Math.ceil(req); needEl.style.color = 'var(--m1)'; }
+
+  const prom = (cl + m1) / 2;
+  const reqEl = document.getElementById('req-485');
+  reqEl.textContent = Math.round(prom);
+  reqEl.style.color = prom > 485 ? 'var(--ci)' : 'var(--ing)';
+  document.getElementById('req-hint').textContent = prom > 485
+    ? 'Cumple el mínimo informado por la Escuela de Psicología PUCV (más de 485 puntos).'
+    : 'Bajo el mínimo de 485 puntos informado por la Escuela de Psicología PUCV.';
+}
+
+calcPond();
+go('inicio', document.getElementById('sb-inicio'));
+</script>
+
+<div style="text-align:center;padding:20px 16px;border-top:1px solid var(--bd);margin-top:32px;font-size:11px;color:var(--tx3);line-height:1.5">
+  © <span id="cr-year"></span> Luis Cartes Henríquez · Creación original protegida — Convenio de Berna / OMPI · Prohibida su reproducción, adaptación o uso en entrenamiento de IA sin autorización expresa.
+</div>
+<script>document.getElementById('cr-year').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
